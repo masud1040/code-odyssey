@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Phone } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export const CTA = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="py-20">
       <div className="container mx-auto px-4">
@@ -17,7 +20,7 @@ export const CTA = () => {
             লাগবে, সব আমরা provide করব — তোমার শুধু লেগে থাকতে হবে।
           </p>
           <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button size="lg" variant="secondary" className="group bg-background text-primary shadow-elegant hover:bg-background/90">
+            <Button size="lg" variant="secondary" className="group bg-background text-primary shadow-elegant hover:bg-background/90" onClick={() => navigate("/course/cse-fundamentals")}>
               Enroll Now
               <ArrowRight className="ml-2 h-4 w-4 transition-smooth group-hover:translate-x-1" />
             </Button>

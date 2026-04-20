@@ -1,11 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, PlayCircle, Calendar, CheckCircle2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import heroImg from "@/assets/hero-illustration.jpg";
+import { DemoClassModal } from "@/components/DemoClassModal";
+import { coursesData } from "@/data/courses";
 
 export const Hero = () => {
+  const navigate = useNavigate();
+  const [demoOpen, setDemoOpen] = useState(false);
+  const firstCourse = coursesData[0];
+
   return (
     <section className="relative overflow-hidden bg-gradient-hero">
-      {/* decorative blobs */}
       <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-40 top-40 h-80 w-80 rounded-full bg-primary-glow/10 blur-3xl" />
 
@@ -32,11 +39,11 @@ export const Hero = () => {
           </p>
 
           <div className="mt-8 flex animate-fade-up flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "0.2s" }}>
-            <Button size="lg" className="group bg-gradient-primary shadow-elegant transition-smooth hover:shadow-glow">
+            <Button size="lg" className="group bg-gradient-primary shadow-elegant transition-smooth hover:shadow-glow" onClick={() => navigate("/course/cse-fundamentals")}>
               Enroll Now
               <ArrowRight className="ml-2 h-4 w-4 transition-smooth group-hover:translate-x-1" />
             </Button>
-            <Button size="lg" variant="outline" className="border-primary/30 hover:bg-primary/5">
+            <Button size="lg" variant="outline" className="border-primary/30 hover:bg-primary/5" onClick={() => setDemoOpen(true)}>
               <PlayCircle className="mr-2 h-4 w-4" />
               Watch Demo Class
             </Button>
@@ -71,14 +78,8 @@ export const Hero = () => {
         {/* Hero illustration */}
         <div className="mx-auto mt-12 max-w-4xl animate-fade-up" style={{ animationDelay: "0.4s" }}>
           <div className="relative overflow-hidden rounded-3xl border border-primary/10 bg-gradient-to-br from-primary/5 to-primary-glow/5 shadow-elegant">
-            <img
-              src={heroImg}
-              alt="CSE Fundamentals with Phitron - programming course illustration"
-              width={1280}
-              height={1024}
-              className="w-full object-cover"
-            />
-            <button className="absolute inset-0 flex items-center justify-center group" aria-label="Play intro video">
+            <img src={heroImg} alt="CSE Fundamentals with Phitron" width={1280} height={1024} className="w-full object-cover" />
+            <button className="absolute inset-0 flex items-center justify-center group" aria-label="Play intro video" onClick={() => setDemoOpen(true)}>
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-background/90 shadow-elegant backdrop-blur transition-bounce group-hover:scale-110 md:h-20 md:w-20">
                 <PlayCircle className="h-10 w-10 text-primary md:h-12 md:w-12" />
               </span>
@@ -86,6 +87,8 @@ export const Hero = () => {
           </div>
         </div>
       </div>
+
+      <DemoClassModal open={demoOpen} onClose={() => setDemoOpen(false)} demoClasses={firstCourse.demoClasses} courseTitle={firstCourse.title} />
     </section>
   );
 };
