@@ -1,41 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Users, ArrowRight, Code, Database, Cpu } from "lucide-react";
-
-const courses = [
-  {
-    icon: Code,
-    title: "CSE Fundamentals with Phitron",
-    desc: "C, C++, Problem solving, Data Structures & Algorithms — মূল ভিত্তি গড়ে তোলো।",
-    price: "৳ 12,000",
-    duration: "6 months",
-    students: "1.2k+",
-    tag: "Most Popular",
-    gradient: "from-primary/10 to-primary-glow/10",
-  },
-  {
-    icon: Database,
-    title: "Software Development Project (FastAPI)",
-    desc: "Modern backend development with AI-powered frontend, REST APIs and real projects.",
-    price: "৳ 15,000",
-    duration: "5 months",
-    students: "800+",
-    tag: "New",
-    gradient: "from-success/10 to-primary/10",
-  },
-  {
-    icon: Cpu,
-    title: "Competitive Programming Track",
-    desc: "Codeforces Pupil থেকে CodeChef 2-3 Star পর্যন্ত — মেন্টরশিপসহ পূর্ণ গাইডলাইন।",
-    price: "৳ 18,000",
-    duration: "8 months",
-    students: "500+",
-    tag: "Advanced",
-    gradient: "from-warning/10 to-destructive/10",
-  },
-];
+import { Clock, Users, ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { coursesData } from "@/data/courses";
 
 export const Courses = () => {
+  const navigate = useNavigate();
+
   return (
     <section id="courses" className="py-20">
       <div className="container mx-auto px-4">
@@ -50,10 +21,11 @@ export const Courses = () => {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {courses.map((c, i) => (
+          {coursesData.map((c) => (
             <article
-              key={i}
-              className="group relative overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-smooth hover:-translate-y-2 hover:border-primary/40 hover:shadow-elegant"
+              key={c.id}
+              className="group relative overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-smooth hover:-translate-y-2 hover:border-primary/40 hover:shadow-elegant cursor-pointer"
+              onClick={() => navigate(`/course/${c.id}`)}
             >
               <div className={`relative h-40 bg-gradient-to-br ${c.gradient} flex items-center justify-center`}>
                 <c.icon className="h-16 w-16 text-primary opacity-80 transition-bounce group-hover:scale-110" strokeWidth={1.5} />
