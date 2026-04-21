@@ -272,9 +272,12 @@ const Payment = () => {
               <Shield className="h-4 w-4" />
               <span>Your payment information is secure</span>
             </div>
-            <Button onClick={() => navigate("/")} variant="outline">
-              <ArrowLeft className="mr-2 h-4 w-4" /> Go Home
-            </Button>
+            <div className="flex justify-center gap-2">
+              <Button onClick={() => navigate("/dashboard")} className="bg-gradient-primary">
+                Go to Dashboard
+              </Button>
+              <Button onClick={() => navigate("/")} variant="outline">Home</Button>
+            </div>
           </div>
         )}
       </div>
