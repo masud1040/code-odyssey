@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { coursesData } from "@/data/courses";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 
 const paymentMethods = [
   {
@@ -52,9 +54,10 @@ const Payment = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const course = coursesData.find((c) => c.id === courseId);
+  const { user } = useAuth();
 
   const [selectedMethod, setSelectedMethod] = useState<string | null>(null);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", trxId: "" });
+  const [form, setForm] = useState({ name: "", email: user?.email || "", phone: "", trxId: "" });
   const [step, setStep] = useState<"info" | "payment" | "verify" | "success">("info");
   const [submitting, setSubmitting] = useState(false);
 
@@ -80,16 +83,31 @@ const Payment = () => {
     toast({ title: "Copied!", description: "Number copied to clipboard" });
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!form.trxId.trim()) {
       toast({ title: "Error", description: "Transaction ID দিন", variant: "destructive" });
       return;
     }
+    if (!user) {
+      toast({ title: "Login required", description: "প্রথমে login করো", variant: "destructive" });
+      navigate(`/auth?redirect=/course/${course!.id}/payment`);
+      return;
+    }
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      setStep("success");
-    }, 2000);
+    const { error } = await supabase.from("enrollments").upsert({
+      user_id: user.id,
+      course_id: course!.id,
+      payment_method: selectedMethod,
+      transaction_id: form.trxId,
+      amount: course!.priceAmount,
+      status: "pending",
+    }, { onConflict: "user_id,course_id" });
+    setSubmitting(false);
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+      return;
+    }
+    setStep("success");
   };
 
   return (
