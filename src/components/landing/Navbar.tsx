@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Menu, X, Code2 } from "lucide-react";
+import { Menu, X, Code2, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 
 const links = [
   { label: "Courses", href: "#courses" },
@@ -15,6 +16,7 @@ export const Navbar = () => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { user, signOut } = useAuth();
   const isHome = location.pathname === "/";
 
   const handleNavClick = (href: string) => {
@@ -24,6 +26,12 @@ export const Navbar = () => {
     } else {
       navigate("/" + href);
     }
+  };
+
+  const handleLogout = async () => {
+    await signOut();
+    setOpen(false);
+    navigate("/");
   };
 
   return (
@@ -47,10 +55,21 @@ export const Navbar = () => {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Button variant="ghost" size="sm">Login</Button>
-          <Button size="sm" className="bg-gradient-primary shadow-soft hover:shadow-elegant transition-smooth" onClick={() => navigate("/course/cse-fundamentals")}>
-            Enroll Now
-          </Button>
+          {user ? (
+            <>
+              <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")}>
+                <LayoutDashboard className="mr-1 h-4 w-4" /> Dashboard
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleLogout}>Logout</Button>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" size="sm" onClick={() => navigate("/auth")}>Login</Button>
+              <Button size="sm" className="bg-gradient-primary shadow-soft hover:shadow-elegant transition-smooth" onClick={() => navigate("/course/cse-fundamentals")}>
+                Enroll Now
+              </Button>
+            </>
+          )}
         </div>
 
         <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">
@@ -67,8 +86,17 @@ export const Navbar = () => {
               </button>
             ))}
             <div className="mt-2 flex gap-2">
-              <Button variant="outline" size="sm" className="flex-1">Login</Button>
-              <Button size="sm" className="flex-1 bg-gradient-primary" onClick={() => { setOpen(false); navigate("/course/cse-fundamentals"); }}>Enroll</Button>
+              {user ? (
+                <>
+                  <Button variant="outline" size="sm" className="flex-1" onClick={() => { setOpen(false); navigate("/dashboard"); }}>Dashboard</Button>
+                  <Button size="sm" className="flex-1" onClick={handleLogout}>Logout</Button>
+                </>
+              ) : (
+                <>
+                  <Button variant="outline" size="sm" className="flex-1" onClick={() => { setOpen(false); navigate("/auth"); }}>Login</Button>
+                  <Button size="sm" className="flex-1 bg-gradient-primary" onClick={() => { setOpen(false); navigate("/course/cse-fundamentals"); }}>Enroll</Button>
+                </>
+              )}
             </div>
           </div>
         </div>
