@@ -379,7 +379,8 @@ const Dashboard = () => {
                   </div>
                 </div>
               </div>
-            )}
+              );
+            })()}
 
             {/* Announcements */}
             <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
@@ -457,14 +458,16 @@ const Dashboard = () => {
             <div>
               <h3 className="mb-4 text-lg font-extrabold">All Courses</h3>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {enrolledCourses.map(({ enrollment, course }) => (
+                {enrolledCourses.map(({ enrollment, course }) => {
+                  const CardIcon = course!.icon;
+                  return (
                   <div key={enrollment.id} className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-smooth hover:-translate-y-1 hover:shadow-elegant">
                     <div className={`relative h-40 bg-gradient-to-br ${course!.gradient}`}>
                       <Badge className="absolute left-3 top-3 bg-warning text-white hover:bg-warning">
                         {course!.tag}
                       </Badge>
                       <div className="flex h-full items-center justify-center">
-                        <course!.icon className="h-16 w-16 text-primary" />
+                        <CardIcon className="h-16 w-16 text-primary" />
                       </div>
                     </div>
                     <div className="p-4">
