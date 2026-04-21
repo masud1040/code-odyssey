@@ -147,11 +147,12 @@ const Dashboard = () => {
 
   const renderCourseRow = (item: typeof enrolledCourses[number]) => {
     const pct = courseProgress(item.course!.id);
+    const Icon = item.course!.icon;
     return (
       <div key={item.enrollment.id} className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center">
         <div className={`h-24 w-full shrink-0 rounded-lg bg-gradient-to-br ${item.course!.gradient} sm:h-20 sm:w-32`}>
           <div className="flex h-full items-center justify-center">
-            <item.course!.icon className="h-10 w-10 text-primary" />
+            <Icon className="h-10 w-10 text-primary" />
           </div>
         </div>
         <div className="flex-1">
@@ -346,11 +347,13 @@ const Dashboard = () => {
             </div>
 
             {/* Featured Course Banner */}
-            {featured && (
+            {featured && (() => {
+              const FeaturedIcon = featured.course!.icon;
+              return (
               <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
                 <div className="flex flex-col gap-4 sm:flex-row">
                   <div className={`flex h-32 w-full items-center justify-center rounded-xl bg-gradient-to-br ${featured.course!.gradient} sm:w-44`}>
-                    <featured.course!.icon className="h-14 w-14 text-primary" />
+                    <FeaturedIcon className="h-14 w-14 text-primary" />
                   </div>
                   <div className="flex-1">
                     <Badge className="mb-2 bg-warning/10 text-warning hover:bg-warning/10">{featured.course!.tag}</Badge>
