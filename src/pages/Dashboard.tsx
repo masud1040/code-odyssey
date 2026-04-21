@@ -482,7 +482,8 @@ const Dashboard = () => {
                       </Button>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
