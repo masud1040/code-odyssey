@@ -50,9 +50,123 @@ export type Database = {
         }
         Relationships: []
       }
+      batches: {
+        Row: {
+          course_id: string
+          created_at: string
+          end_date: string | null
+          id: string
+          name: string
+          notes: string | null
+          seats: number
+          start_date: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          seats?: number
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          seats?: number
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "batches_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      courses: {
+        Row: {
+          created_at: string
+          demo_classes: Json
+          duration: string
+          features: Json
+          full_desc: string
+          gradient: string
+          icon: string
+          id: string
+          instructors: Json
+          price: string
+          price_amount: number
+          published: boolean
+          semesters: Json
+          short_desc: string
+          sort_order: number
+          students: string
+          tag: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          demo_classes?: Json
+          duration?: string
+          features?: Json
+          full_desc?: string
+          gradient?: string
+          icon?: string
+          id: string
+          instructors?: Json
+          price?: string
+          price_amount?: number
+          published?: boolean
+          semesters?: Json
+          short_desc?: string
+          sort_order?: number
+          students?: string
+          tag?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          demo_classes?: Json
+          duration?: string
+          features?: Json
+          full_desc?: string
+          gradient?: string
+          icon?: string
+          id?: string
+          instructors?: Json
+          price?: string
+          price_amount?: number
+          published?: boolean
+          semesters?: Json
+          short_desc?: string
+          sort_order?: number
+          students?: string
+          tag?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       enrollments: {
         Row: {
           amount: number | null
+          batch_id: string | null
           course_id: string
           created_at: string
           id: string
@@ -60,10 +174,12 @@ export type Database = {
           status: string
           transaction_id: string | null
           updated_at: string
+          user_email: string | null
           user_id: string
         }
         Insert: {
           amount?: number | null
+          batch_id?: string | null
           course_id: string
           created_at?: string
           id?: string
@@ -71,10 +187,12 @@ export type Database = {
           status?: string
           transaction_id?: string | null
           updated_at?: string
+          user_email?: string | null
           user_id: string
         }
         Update: {
           amount?: number | null
+          batch_id?: string | null
           course_id?: string
           created_at?: string
           id?: string
@@ -82,7 +200,43 @@ export type Database = {
           status?: string
           transaction_id?: string | null
           updated_at?: string
+          user_email?: string | null
           user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enrollments_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      faqs: {
+        Row: {
+          answer: string
+          created_at: string
+          id: string
+          question: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          answer: string
+          created_at?: string
+          id?: string
+          question: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          id?: string
+          question?: string
+          sort_order?: number
+          updated_at?: string
         }
         Relationships: []
       }
@@ -140,15 +294,208 @@ export type Database = {
         }
         Relationships: []
       }
+      roadmap_steps: {
+        Row: {
+          created_at: string
+          description: string
+          icon: string
+          id: string
+          level: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          icon?: string
+          id?: string
+          level: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          icon?: string
+          id?: string
+          level?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_features: {
+        Row: {
+          color: string
+          created_at: string
+          description: string
+          icon: string
+          id: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          description: string
+          icon?: string
+          id?: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          description?: string
+          icon?: string
+          id?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          address: string
+          company_name: string
+          email: string
+          helpline: string
+          id: string
+          phone: string
+          tagline: string
+          trade_license: string
+          updated_at: string
+        }
+        Insert: {
+          address?: string
+          company_name?: string
+          email?: string
+          helpline?: string
+          id?: string
+          phone?: string
+          tagline?: string
+          trade_license?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          company_name?: string
+          email?: string
+          helpline?: string
+          id?: string
+          phone?: string
+          tagline?: string
+          trade_license?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      social_links: {
+        Row: {
+          created_at: string
+          id: string
+          platform: string
+          sort_order: number
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          platform: string
+          sort_order?: number
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          platform?: string
+          sort_order?: number
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      testimonials: {
+        Row: {
+          created_at: string
+          id: string
+          initials: string
+          name: string
+          quote: string
+          rating: number | null
+          role: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          initials?: string
+          name: string
+          quote: string
+          rating?: number | null
+          role?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          initials?: string
+          name?: string
+          quote?: string
+          rating?: number | null
+          role?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      grant_demo_admin: { Args: never; Returns: undefined }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -275,6 +622,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
