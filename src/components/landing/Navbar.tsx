@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Menu, X, Code2, LayoutDashboard } from "lucide-react";
+import { Menu, X, Code2, LayoutDashboard, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { useAdmin } from "@/hooks/useAdmin";
 
 const links = [
   { label: "Courses", href: "#courses" },
@@ -17,6 +18,7 @@ export const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, signOut } = useAuth();
+  const { isAdmin } = useAdmin();
   const isHome = location.pathname === "/";
 
   const handleNavClick = (href: string) => {
@@ -57,6 +59,7 @@ export const Navbar = () => {
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
             <>
+              {isAdmin && <Button variant="ghost" size="sm" onClick={() => navigate("/admin")}><Shield className="mr-1 h-4 w-4 text-warning" /> Admin</Button>}
               <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")}>
                 <LayoutDashboard className="mr-1 h-4 w-4" /> Dashboard
               </Button>
