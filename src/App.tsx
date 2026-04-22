@@ -5,12 +5,20 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { AdminRoute } from "@/components/AdminRoute";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import CourseDetail from "./pages/CourseDetail.tsx";
 import Payment from "./pages/Payment.tsx";
 import Auth from "./pages/Auth.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
+import { AdminLayout } from "./pages/admin/AdminLayout";
+import Overview from "./pages/admin/Overview";
+import CoursesAdmin from "./pages/admin/CoursesAdmin";
+import BatchesAdmin from "./pages/admin/BatchesAdmin";
+import EnrollmentsAdmin from "./pages/admin/EnrollmentsAdmin";
+import { FeaturesAdmin, RoadmapAdmin, TestimonialsAdmin, FaqsAdmin } from "./pages/admin/CrudList";
+import SettingsAdmin from "./pages/admin/SettingsAdmin";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +35,17 @@ const App = () => (
             <Route path="/course/:courseId" element={<CourseDetail />} />
             <Route path="/course/:courseId/payment" element={<ProtectedRoute><Payment /></ProtectedRoute>} />
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+            <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
+              <Route index element={<Overview />} />
+              <Route path="courses" element={<CoursesAdmin />} />
+              <Route path="batches" element={<BatchesAdmin />} />
+              <Route path="enrollments" element={<EnrollmentsAdmin />} />
+              <Route path="features" element={<FeaturesAdmin />} />
+              <Route path="roadmap" element={<RoadmapAdmin />} />
+              <Route path="testimonials" element={<TestimonialsAdmin />} />
+              <Route path="faqs" element={<FaqsAdmin />} />
+              <Route path="settings" element={<SettingsAdmin />} />
+            </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>

@@ -1,18 +1,15 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import {
-  ArrowLeft, CheckCircle2, Shield, Clock, AlertCircle, Copy, Phone,
-} from "lucide-react";
-import { coursesData } from "@/data/courses";
+import { ArrowLeft, CheckCircle2, Shield, Clock, AlertCircle, Copy, Phone, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { adaptCourse, AdaptedCourse, DBCourse } from "@/lib/courseAdapter";
 
 const paymentMethods = [
   {
@@ -53,13 +50,32 @@ const Payment = () => {
   const { courseId } = useParams();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const course = coursesData.find((c) => c.id === courseId);
   const { user } = useAuth();
 
+  const [course, setCourse] = useState<AdaptedCourse | null>(null);
+  const [batches, setBatches] = useState<any[]>([]);
+  const [batchId, setBatchId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
   const [selectedMethod, setSelectedMethod] = useState<string | null>(null);
   const [form, setForm] = useState({ name: "", email: user?.email || "", phone: "", trxId: "" });
   const [step, setStep] = useState<"info" | "payment" | "verify" | "success">("info");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!courseId) return;
+    (async () => {
+      const [c, b] = await Promise.all([
+        supabase.from("courses").select("*").eq("id", courseId).maybeSingle(),
+        supabase.from("batches").select("*").eq("course_id", courseId).eq("status", "upcoming").order("start_date"),
+      ]);
+      setCourse(c.data ? adaptCourse(c.data as DBCourse) : null);
+      setBatches(b.data || []);
+      if (b.data?.[0]) setBatchId(b.data[0].id);
+      setLoading(false);
+    })();
+  }, [courseId]);
+
+  if (loading) return <div className="flex min-h-screen items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>;
 
   if (!course) {
     return (
@@ -94,14 +110,16 @@ const Payment = () => {
       return;
     }
     setSubmitting(true);
-    const { error } = await supabase.from("enrollments").upsert({
+    const { error } = await supabase.from("enrollments").insert({
       user_id: user.id,
       course_id: course!.id,
+      batch_id: batchId,
+      user_email: form.email || user.email,
       payment_method: selectedMethod,
       transaction_id: form.trxId,
       amount: course!.priceAmount,
       status: "pending",
-    }, { onConflict: "user_id,course_id" });
+    });
     setSubmitting(false);
     if (error) {
       toast({ title: "Error", description: error.message, variant: "destructive" });
