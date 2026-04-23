@@ -111,6 +111,7 @@ export type Database = {
           price: string
           price_amount: number
           published: boolean
+          rating: number
           semesters: Json
           short_desc: string
           sort_order: number
@@ -132,6 +133,7 @@ export type Database = {
           price?: string
           price_amount?: number
           published?: boolean
+          rating?: number
           semesters?: Json
           short_desc?: string
           sort_order?: number
@@ -153,6 +155,7 @@ export type Database = {
           price?: string
           price_amount?: number
           published?: boolean
+          rating?: number
           semesters?: Json
           short_desc?: string
           sort_order?: number

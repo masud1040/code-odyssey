@@ -1,0 +1,1 @@
+ALTER TABLE public.courses ADD COLUMN IF NOT EXISTS rating numeric NOT NULL DEFAULT 4.8;
