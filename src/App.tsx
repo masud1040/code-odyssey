@@ -19,6 +19,8 @@ import BatchesAdmin from "./pages/admin/BatchesAdmin";
 import EnrollmentsAdmin from "./pages/admin/EnrollmentsAdmin";
 import { FeaturesAdmin, RoadmapAdmin, TestimonialsAdmin, FaqsAdmin } from "./pages/admin/CrudList";
 import SettingsAdmin from "./pages/admin/SettingsAdmin";
+import SupportSessionsAdmin from "./pages/admin/SupportSessionsAdmin";
+import CourseContentAdmin from "./pages/admin/CourseContentAdmin";
 
 const queryClient = new QueryClient();
 
@@ -38,7 +40,9 @@ const App = () => (
             <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
               <Route index element={<Overview />} />
               <Route path="courses" element={<CoursesAdmin />} />
+              <Route path="content" element={<CourseContentAdmin />} />
               <Route path="batches" element={<BatchesAdmin />} />
+              <Route path="support" element={<SupportSessionsAdmin />} />
               <Route path="enrollments" element={<EnrollmentsAdmin />} />
               <Route path="features" element={<FeaturesAdmin />} />
               <Route path="roadmap" element={<RoadmapAdmin />} />
