@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useAdmin } from "@/hooks/useAdmin";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 const links = [
   { label: "Courses", href: "#courses" },
