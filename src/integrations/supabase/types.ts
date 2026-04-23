@@ -97,6 +97,39 @@ export type Database = {
           },
         ]
       }
+      course_weeks: {
+        Row: {
+          course_id: string
+          created_at: string
+          id: string
+          modules: Json
+          sort_order: number
+          title: string
+          updated_at: string
+          week_number: number
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          id?: string
+          modules?: Json
+          sort_order?: number
+          title: string
+          updated_at?: string
+          week_number?: number
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          id?: string
+          modules?: Json
+          sort_order?: number
+          title?: string
+          updated_at?: string
+          week_number?: number
+        }
+        Relationships: []
+      }
       courses: {
         Row: {
           created_at: string
@@ -456,6 +489,33 @@ export type Database = {
           sort_order?: number
           updated_at?: string
           url?: string
+        }
+        Relationships: []
+      }
+      support_sessions: {
+        Row: {
+          created_at: string
+          day: string
+          id: string
+          slots: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          day: string
+          id?: string
+          slots?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          id?: string
+          slots?: string
+          sort_order?: number
+          updated_at?: string
         }
         Relationships: []
       }

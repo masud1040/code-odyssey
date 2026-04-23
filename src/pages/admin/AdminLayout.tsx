@@ -1,12 +1,14 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { LayoutDashboard, BookOpen, Calendar, Sparkles, Map, Star, HelpCircle, Settings, Users, LogOut, Code2 } from "lucide-react";
+import { LayoutDashboard, BookOpen, Calendar, Sparkles, Map, Star, HelpCircle, Settings, Users, LogOut, Code2, Layers, Headphones } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 const items = [
   { to: "/admin", end: true, label: "Overview", icon: LayoutDashboard },
   { to: "/admin/courses", label: "Courses", icon: BookOpen },
+  { to: "/admin/content", label: "Course Content", icon: Layers },
   { to: "/admin/batches", label: "Batches", icon: Calendar },
   { to: "/admin/enrollments", label: "Enrollments", icon: Users },
+  { to: "/admin/support", label: "Support Sessions", icon: Headphones },
   { to: "/admin/features", label: "Features", icon: Sparkles },
   { to: "/admin/roadmap", label: "Roadmap", icon: Map },
   { to: "/admin/testimonials", label: "Testimonials", icon: Star },
