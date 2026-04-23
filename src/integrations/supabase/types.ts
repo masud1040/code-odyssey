@@ -111,6 +111,7 @@ export type Database = {
           price: string
           price_amount: number
           published: boolean
+          rating: number
           semesters: Json
           short_desc: string
           sort_order: number
@@ -132,6 +133,7 @@ export type Database = {
           price?: string
           price_amount?: number
           published?: boolean
+          rating?: number
           semesters?: Json
           short_desc?: string
           sort_order?: number
@@ -153,6 +155,7 @@ export type Database = {
           price?: string
           price_amount?: number
           published?: boolean
+          rating?: number
           semesters?: Json
           short_desc?: string
           sort_order?: number
@@ -364,10 +367,21 @@ export type Database = {
         Row: {
           address: string
           company_name: string
+          counselling_phone: string
           email: string
           helpline: string
+          hero_badge: string
+          hero_badge_status: string
           id: string
+          next_batch_end: string
+          next_batch_start: string
           phone: string
+          stat1_label: string
+          stat1_value: string
+          stat2_label: string
+          stat2_value: string
+          stat3_label: string
+          stat3_value: string
           tagline: string
           trade_license: string
           updated_at: string
@@ -375,10 +389,21 @@ export type Database = {
         Insert: {
           address?: string
           company_name?: string
+          counselling_phone?: string
           email?: string
           helpline?: string
+          hero_badge?: string
+          hero_badge_status?: string
           id?: string
+          next_batch_end?: string
+          next_batch_start?: string
           phone?: string
+          stat1_label?: string
+          stat1_value?: string
+          stat2_label?: string
+          stat2_value?: string
+          stat3_label?: string
+          stat3_value?: string
           tagline?: string
           trade_license?: string
           updated_at?: string
@@ -386,10 +411,21 @@ export type Database = {
         Update: {
           address?: string
           company_name?: string
+          counselling_phone?: string
           email?: string
           helpline?: string
+          hero_badge?: string
+          hero_badge_status?: string
           id?: string
+          next_batch_end?: string
+          next_batch_start?: string
           phone?: string
+          stat1_label?: string
+          stat1_value?: string
+          stat2_label?: string
+          stat2_value?: string
+          stat3_label?: string
+          stat3_value?: string
           tagline?: string
           trade_license?: string
           updated_at?: string

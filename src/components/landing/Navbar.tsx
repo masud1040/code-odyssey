@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useAdmin } from "@/hooks/useAdmin";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 const links = [
   { label: "Courses", href: "#courses" },
@@ -19,6 +20,7 @@ export const Navbar = () => {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { isAdmin } = useAdmin();
+  const { settings } = useSiteSettings();
   const isHome = location.pathname === "/";
 
   const handleNavClick = (href: string) => {
@@ -28,6 +30,12 @@ export const Navbar = () => {
     } else {
       navigate("/" + href);
     }
+  };
+
+  const goToCourses = () => {
+    setOpen(false);
+    if (isHome) document.querySelector("#courses")?.scrollIntoView({ behavior: "smooth" });
+    else navigate("/#courses");
   };
 
   const handleLogout = async () => {
@@ -43,9 +51,7 @@ export const Navbar = () => {
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-primary shadow-soft">
             <Code2 className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="text-xl font-extrabold tracking-tight">
-            Phi<span className="text-primary">tron</span>
-          </span>
+          <span className="text-xl font-extrabold tracking-tight">{settings.company_name}</span>
         </button>
 
         <div className="hidden items-center gap-8 md:flex">
@@ -68,7 +74,7 @@ export const Navbar = () => {
           ) : (
             <>
               <Button variant="ghost" size="sm" onClick={() => navigate("/auth")}>Login</Button>
-              <Button size="sm" className="bg-gradient-primary shadow-soft hover:shadow-elegant transition-smooth" onClick={() => navigate("/course/cse-fundamentals")}>
+              <Button size="sm" className="bg-gradient-primary shadow-soft hover:shadow-elegant transition-smooth" onClick={goToCourses}>
                 Enroll Now
               </Button>
             </>
@@ -97,7 +103,7 @@ export const Navbar = () => {
               ) : (
                 <>
                   <Button variant="outline" size="sm" className="flex-1" onClick={() => { setOpen(false); navigate("/auth"); }}>Login</Button>
-                  <Button size="sm" className="flex-1 bg-gradient-primary" onClick={() => { setOpen(false); navigate("/course/cse-fundamentals"); }}>Enroll</Button>
+                  <Button size="sm" className="flex-1 bg-gradient-primary" onClick={goToCourses}>Enroll</Button>
                 </>
               )}
             </div>
