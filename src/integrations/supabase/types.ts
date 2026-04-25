@@ -97,6 +97,53 @@ export type Database = {
           },
         ]
       }
+      course_modules: {
+        Row: {
+          batch_id: string | null
+          course_id: string
+          created_at: string
+          description: string | null
+          id: string
+          module_number: number
+          sort_order: number
+          title: string
+          updated_at: string
+          week_number: number
+        }
+        Insert: {
+          batch_id?: string | null
+          course_id: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          module_number?: number
+          sort_order?: number
+          title: string
+          updated_at?: string
+          week_number?: number
+        }
+        Update: {
+          batch_id?: string | null
+          course_id?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          module_number?: number
+          sort_order?: number
+          title?: string
+          updated_at?: string
+          week_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_modules_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_weeks: {
         Row: {
           course_id: string
@@ -276,6 +323,44 @@ export type Database = {
         }
         Relationships: []
       }
+      lesson_assignments: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          lesson_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          content?: string
+          created_at?: string
+          id?: string
+          lesson_id: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          lesson_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lesson_assignments_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "module_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lesson_progress: {
         Row: {
           completed: boolean
@@ -303,6 +388,56 @@ export type Database = {
         }
         Relationships: []
       }
+      module_lessons: {
+        Row: {
+          created_at: string
+          duration: string | null
+          id: string
+          lesson_type: string
+          module_id: string
+          quiz_questions: Json | null
+          sort_order: number
+          text_content: string | null
+          title: string
+          updated_at: string
+          video_url: string | null
+        }
+        Insert: {
+          created_at?: string
+          duration?: string | null
+          id?: string
+          lesson_type?: string
+          module_id: string
+          quiz_questions?: Json | null
+          sort_order?: number
+          text_content?: string | null
+          title: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Update: {
+          created_at?: string
+          duration?: string | null
+          id?: string
+          lesson_type?: string
+          module_id?: string
+          quiz_questions?: Json | null
+          sort_order?: number
+          text_content?: string | null
+          title?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "module_lessons_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "course_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -329,6 +464,44 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      quiz_attempts: {
+        Row: {
+          answers: Json
+          created_at: string
+          id: string
+          lesson_id: string
+          score: number
+          total: number
+          user_id: string
+        }
+        Insert: {
+          answers?: Json
+          created_at?: string
+          id?: string
+          lesson_id: string
+          score?: number
+          total?: number
+          user_id: string
+        }
+        Update: {
+          answers?: Json
+          created_at?: string
+          id?: string
+          lesson_id?: string
+          score?: number
+          total?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempts_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "module_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       roadmap_steps: {
         Row: {
