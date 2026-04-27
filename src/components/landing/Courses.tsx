@@ -33,8 +33,12 @@ export const Courses = () => {
               const Icon = c.icon;
               return (
                 <article key={c.id} className="group relative overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-smooth hover:-translate-y-2 hover:border-primary/40 hover:shadow-elegant cursor-pointer" onClick={() => navigate(`/course/${c.id}`)}>
-                  <div className={`relative h-40 bg-gradient-to-br ${c.gradient} flex items-center justify-center`}>
-                    <Icon className="h-16 w-16 text-primary opacity-80 transition-bounce group-hover:scale-110" strokeWidth={1.5} />
+                  <div className={`relative h-40 overflow-hidden bg-gradient-to-br ${c.gradient} flex items-center justify-center`}>
+                    {(c as any).coverImage ? (
+                      <img src={(c as any).coverImage} alt={c.title} className="h-full w-full object-cover transition-bounce group-hover:scale-105" />
+                    ) : (
+                      <Icon className="h-16 w-16 text-primary opacity-80 transition-bounce group-hover:scale-110" strokeWidth={1.5} />
+                    )}
                     {c.tag && <Badge className="absolute right-3 top-3 bg-background text-primary shadow-soft">{c.tag}</Badge>}
                   </div>
                   <div className="p-6">
