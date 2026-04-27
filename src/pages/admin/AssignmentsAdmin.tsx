@@ -84,7 +84,7 @@ export default function AssignmentsAdmin() {
       const { data } = await supabase.from("lesson_assignments").select("*").eq("lesson_id", lessonId).order("created_at", { ascending: false });
       const list = (data as any) || [];
       setSubs(list);
-      const userIds = Array.from(new Set(list.map((s: any) => s.user_id)));
+      const userIds = Array.from(new Set(list.map((s: any) => s.user_id))) as string[];
       if (userIds.length) {
         const { data: profs } = await supabase.from("profiles").select("id,full_name,phone").in("id", userIds);
         const map: Record<string, Profile> = {};
