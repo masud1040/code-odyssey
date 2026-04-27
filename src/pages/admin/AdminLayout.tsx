@@ -80,7 +80,7 @@ const AppSidebar = () => {
                           `flex items-center gap-3 rounded-lg ${
                             isActive
                               ? "bg-primary text-primary-foreground font-semibold shadow-soft"
-                              : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                              : "text-foreground hover:bg-accent hover:text-primary"
                           }`
                         }
                       >
