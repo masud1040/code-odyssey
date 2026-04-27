@@ -34,7 +34,11 @@ interface Module {
   week_number: number; module_number: number; title: string; description: string; sort_order: number;
 }
 interface QuizAttempt { id: string; lesson_id: string; answers: number[]; score: number; total: number; created_at: string; }
-interface LessonAssignment { id: string; lesson_id: string; content: string; created_at: string; }
+interface LessonAssignment {
+  id: string; lesson_id: string; content: string; link: string;
+  status: string; marks: number | null; max_marks: number; feedback: string;
+  recheck_requested: boolean; created_at: string; updated_at: string;
+}
 
 const DAY_LABEL = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
