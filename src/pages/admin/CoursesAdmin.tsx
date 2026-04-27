@@ -18,7 +18,7 @@ type DemoClass = { title: string; url?: string; duration?: string };
 type Course = {
   id: string; title: string; short_desc: string; full_desc: string;
   price: string; price_amount: number; duration: string; students: string;
-  tag: string; gradient: string; icon: string;
+  tag: string; gradient: string; icon: string; cover_image: string;
   semesters: Semester[]; instructors: Instructor[]; demo_classes: DemoClass[]; features: string[];
   rating?: number;
   sort_order: number; published: boolean;
@@ -27,7 +27,7 @@ type Course = {
 const empty: Course = {
   id: "", title: "", short_desc: "", full_desc: "",
   price: "৳ 0", price_amount: 0, duration: "", students: "0",
-  tag: "", gradient: "from-primary/10 to-primary-glow/10", icon: "Code",
+  tag: "", gradient: "from-primary/10 to-primary-glow/10", icon: "Code", cover_image: "",
   semesters: [], instructors: [], demo_classes: [], features: [],
   rating: 4.8, sort_order: 0, published: true,
 };
@@ -140,23 +140,27 @@ export default function CoursesAdmin() {
       </div>
 
       {loading ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin" /></div> : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((c) => (
-            <Card key={c.id} className="p-5">
-              <div className="flex items-start gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary"><BookOpen className="h-6 w-6" /></div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2"><h3 className="truncate font-bold">{c.title}</h3>{c.tag && <Badge variant="secondary">{c.tag}</Badge>}</div>
-                  <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{c.short_desc}</p>
-                  <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
-                    <span>{c.price}</span><span>•</span><span>{c.duration}</span><span>•</span>
-                    <span className="font-semibold text-foreground">{enrollCounts[c.id] || 0} enrolled</span>
-                  </div>
+            <Card key={c.id} className="overflow-hidden">
+              {c.cover_image ? (
+                <img src={c.cover_image} alt={c.title} className="h-32 w-full object-cover" />
+              ) : (
+                <div className={`h-32 w-full bg-gradient-to-br ${c.gradient} flex items-center justify-center`}>
+                  <BookOpen className="h-10 w-10 text-primary/60" />
                 </div>
-              </div>
-              <div className="mt-4 flex gap-2">
-                <Button size="sm" variant="outline" onClick={() => openEdit(c)}><Pencil className="mr-1 h-3 w-3" /> Edit</Button>
-                <Button size="sm" variant="outline" className="text-destructive hover:text-destructive" onClick={() => remove(c.id)}><Trash2 className="mr-1 h-3 w-3" /> Delete</Button>
+              )}
+              <div className="p-4">
+                <div className="flex items-center gap-2"><h3 className="truncate font-bold">{c.title}</h3>{c.tag && <Badge variant="secondary">{c.tag}</Badge>}</div>
+                <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{c.short_desc}</p>
+                <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
+                  <span>{c.price}</span><span>•</span><span>{c.duration}</span><span>•</span>
+                  <span className="font-semibold text-foreground">{enrollCounts[c.id] || 0} enrolled</span>
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <Button size="sm" variant="outline" className="flex-1" onClick={() => openEdit(c)}><Pencil className="mr-1 h-3 w-3" /> Edit</Button>
+                  <Button size="sm" variant="outline" className="text-destructive hover:text-destructive" onClick={() => remove(c.id)}><Trash2 className="h-3 w-3" /></Button>
+                </div>
               </div>
             </Card>
           ))}
@@ -185,6 +189,11 @@ export default function CoursesAdmin() {
               <div><Label>Icon (Code, Database, Cpu...)</Label><Input value={editing.icon} onChange={(e) => setEditing({ ...editing, icon: e.target.value })} /></div>
               <div><Label>Sort order</Label><Input type="number" value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })} /></div>
               <div className="sm:col-span-2"><Label>Gradient classes</Label><Input value={editing.gradient} onChange={(e) => setEditing({ ...editing, gradient: e.target.value })} /></div>
+              <div className="sm:col-span-2">
+                <Label>Cover Image URL</Label>
+                <Input value={editing.cover_image} onChange={(e) => setEditing({ ...editing, cover_image: e.target.value })} placeholder="https://... (course cover photo)" />
+                {editing.cover_image && <img src={editing.cover_image} alt="cover preview" className="mt-2 h-32 w-full rounded-lg object-cover" />}
+              </div>
             </div>
           </div>
 

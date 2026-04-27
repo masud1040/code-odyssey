@@ -21,6 +21,7 @@ import { FeaturesAdmin, RoadmapAdmin, TestimonialsAdmin, FaqsAdmin } from "./pag
 import SettingsAdmin from "./pages/admin/SettingsAdmin";
 import SupportSessionsAdmin from "./pages/admin/SupportSessionsAdmin";
 import CourseContentAdmin from "./pages/admin/CourseContentAdmin";
+import AssignmentsAdmin from "./pages/admin/AssignmentsAdmin";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +45,7 @@ const App = () => (
               <Route path="batches" element={<BatchesAdmin />} />
               <Route path="support" element={<SupportSessionsAdmin />} />
               <Route path="enrollments" element={<EnrollmentsAdmin />} />
+              <Route path="assignments" element={<AssignmentsAdmin />} />
               <Route path="features" element={<FeaturesAdmin />} />
               <Route path="roadmap" element={<RoadmapAdmin />} />
               <Route path="testimonials" element={<TestimonialsAdmin />} />

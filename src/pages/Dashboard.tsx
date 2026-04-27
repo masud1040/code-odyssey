@@ -34,7 +34,11 @@ interface Module {
   week_number: number; module_number: number; title: string; description: string; sort_order: number;
 }
 interface QuizAttempt { id: string; lesson_id: string; answers: number[]; score: number; total: number; created_at: string; }
-interface LessonAssignment { id: string; lesson_id: string; content: string; created_at: string; }
+interface LessonAssignment {
+  id: string; lesson_id: string; content: string; link: string;
+  status: string; marks: number | null; max_marks: number; feedback: string;
+  recheck_requested: boolean; created_at: string; updated_at: string;
+}
 
 const DAY_LABEL = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -702,29 +706,73 @@ const AssignmentLesson = ({
   lesson, userId, submission, onSubmissionSaved,
 }: { lesson: Lesson; userId: string; submission?: LessonAssignment; onSubmissionSaved: (s: LessonAssignment) => void }) => {
   const [content, setContent] = useState(submission?.content || "");
+  const [link, setLink] = useState(submission?.link || "");
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
 
-  useEffect(() => { setContent(submission?.content || ""); }, [lesson.id, submission]);
+  useEffect(() => {
+    setContent(submission?.content || "");
+    setLink(submission?.link || "");
+  }, [lesson.id, submission]);
 
   const submit = async () => {
-    if (!content.trim()) return toast({ title: "কিছু লিখো", variant: "destructive" });
+    if (!content.trim() && !link.trim()) return toast({ title: "Link বা text দাও", variant: "destructive" });
     setSubmitting(true);
     if (submission) {
       const { data, error } = await supabase.from("lesson_assignments")
-        .update({ content }).eq("id", submission.id).select("*").single();
+        .update({ content, link, status: "submitted", recheck_requested: false }).eq("id", submission.id).select("*").single();
       setSubmitting(false);
       if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
       onSubmissionSaved(data as any);
     } else {
       const { data, error } = await supabase.from("lesson_assignments")
-        .insert({ user_id: userId, lesson_id: lesson.id, content }).select("*").single();
+        .insert({ user_id: userId, lesson_id: lesson.id, content, link }).select("*").single();
       setSubmitting(false);
       if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
       onSubmissionSaved(data as any);
     }
     toast({ title: "Assignment submitted ✅" });
   };
+
+  const requestRecheck = async () => {
+    if (!submission) return;
+    const { data, error } = await supabase.from("lesson_assignments")
+      .update({ recheck_requested: true, status: "recheck" }).eq("id", submission.id).select("*").single();
+    if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
+    onSubmissionSaved(data as any);
+    toast({ title: "Recheck requested — admin will review again" });
+  };
+
+  // Graded view
+  if (submission && submission.status === "graded" && submission.marks !== null) {
+    const pct = submission.max_marks ? Math.round((submission.marks / submission.max_marks) * 100) : 0;
+    return (
+      <Card className="overflow-hidden">
+        <div className="bg-gradient-primary p-6 text-center text-primary-foreground">
+          <Trophy className="mx-auto mb-2 h-12 w-12" />
+          <p className="text-xs uppercase tracking-wider opacity-90">Assignment Marks</p>
+          <p className="mt-1 text-5xl font-extrabold">{submission.marks}<span className="text-2xl opacity-75">/{submission.max_marks}</span></p>
+          <p className="mt-1 text-sm opacity-90">{pct}%</p>
+        </div>
+        <div className="space-y-3 p-5">
+          {submission.feedback && (
+            <div className="rounded-xl bg-muted/40 p-3">
+              <p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Feedback</p>
+              <p className="whitespace-pre-wrap text-sm">{submission.feedback}</p>
+            </div>
+          )}
+          <div className="rounded-xl border border-border p-3">
+            <p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Your submission</p>
+            {submission.link && <a href={submission.link} target="_blank" rel="noreferrer" className="text-sm text-primary hover:underline break-all">{submission.link}</a>}
+            {submission.content && <p className="mt-1 whitespace-pre-wrap text-sm">{submission.content}</p>}
+          </div>
+          <Button variant="outline" onClick={requestRecheck} className="w-full">
+            <RotateCcw className="mr-2 h-4 w-4" /> Request Recheck
+          </Button>
+        </div>
+      </Card>
+    );
+  }
 
   return (
     <Card className="space-y-3 p-5">
@@ -735,14 +783,22 @@ const AssignmentLesson = ({
         </div>
       )}
       <div>
-        <Textarea rows={6} placeholder="তোমার assignment এখানে লিখো..." value={content} onChange={(e) => setContent(e.target.value)} />
+        <p className="mb-1 text-xs font-semibold text-muted-foreground">Submission link (Github / Drive / etc.)</p>
+        <Input placeholder="https://..." value={link} onChange={(e) => setLink(e.target.value)} />
+      </div>
+      <div>
+        <p className="mb-1 text-xs font-semibold text-muted-foreground">Or text submission</p>
+        <Textarea rows={5} placeholder="তোমার assignment এখানে লিখো..." value={content} onChange={(e) => setContent(e.target.value)} />
       </div>
       <Button onClick={submit} disabled={submitting} className="bg-gradient-primary">
         {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         {submission ? "Update Submission" : "Submit Assignment"}
       </Button>
-      {submission && (
-        <p className="text-xs text-success">✅ Submitted on {new Date(submission.created_at).toLocaleDateString()}</p>
+      {submission && submission.status !== "graded" && (
+        <p className="text-xs text-success">✅ Submitted on {new Date(submission.created_at).toLocaleDateString()} — waiting for grading</p>
+      )}
+      {submission?.recheck_requested && (
+        <p className="rounded-lg bg-warning/10 p-2 text-xs text-warning-foreground">⏳ Recheck requested — admin will review again</p>
       )}
     </Card>
   );

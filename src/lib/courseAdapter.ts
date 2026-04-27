@@ -13,6 +13,7 @@ export type DBCourse = {
   tag: string;
   gradient: string;
   icon: string;
+  cover_image?: string;
   semesters: any;
   instructors: any;
   demo_classes: any;
@@ -34,6 +35,7 @@ export const adaptCourse = (c: DBCourse) => ({
   students: c.students,
   tag: c.tag,
   gradient: c.gradient,
+  coverImage: c.cover_image || "",
   icon: iconFor(c.icon),
   iconName: c.icon,
   semesters: Array.isArray(c.semesters) ? c.semesters : [],

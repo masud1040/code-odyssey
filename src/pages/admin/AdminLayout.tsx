@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, BookOpen, Calendar, Sparkles, Map, Star, HelpCircle,
-  Settings, Users, LogOut, Code2, Layers, Headphones, ExternalLink,
+  Settings, Users, LogOut, Code2, Layers, Headphones, ExternalLink, ClipboardList,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -23,6 +23,7 @@ const groups = [
       { to: "/admin/content", label: "Course Content", icon: Layers },
       { to: "/admin/batches", label: "Batches", icon: Calendar },
       { to: "/admin/enrollments", label: "Enrollments", icon: Users },
+      { to: "/admin/assignments", label: "Assignments", icon: ClipboardList },
       { to: "/admin/support", label: "Support Sessions", icon: Headphones },
     ],
   },
