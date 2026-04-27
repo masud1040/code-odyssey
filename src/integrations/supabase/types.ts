@@ -179,6 +179,7 @@ export type Database = {
       }
       courses: {
         Row: {
+          cover_image: string
           created_at: string
           demo_classes: Json
           duration: string
@@ -201,6 +202,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          cover_image?: string
           created_at?: string
           demo_classes?: Json
           duration?: string
@@ -223,6 +225,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          cover_image?: string
           created_at?: string
           demo_classes?: Json
           duration?: string
@@ -327,8 +330,13 @@ export type Database = {
         Row: {
           content: string
           created_at: string
+          feedback: string
           id: string
           lesson_id: string
+          link: string
+          marks: number | null
+          max_marks: number
+          recheck_requested: boolean
           status: string
           updated_at: string
           user_id: string
@@ -336,8 +344,13 @@ export type Database = {
         Insert: {
           content?: string
           created_at?: string
+          feedback?: string
           id?: string
           lesson_id: string
+          link?: string
+          marks?: number | null
+          max_marks?: number
+          recheck_requested?: boolean
           status?: string
           updated_at?: string
           user_id: string
@@ -345,8 +358,13 @@ export type Database = {
         Update: {
           content?: string
           created_at?: string
+          feedback?: string
           id?: string
           lesson_id?: string
+          link?: string
+          marks?: number | null
+          max_marks?: number
+          recheck_requested?: boolean
           status?: string
           updated_at?: string
           user_id?: string
@@ -437,6 +455,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      notifications: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          link: string
+          read: boolean
+          title: string
+          user_id: string
+        }
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          link?: string
+          read?: boolean
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          link?: string
+          read?: boolean
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       profiles: {
         Row: {
