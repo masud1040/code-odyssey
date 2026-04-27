@@ -140,23 +140,27 @@ export default function CoursesAdmin() {
       </div>
 
       {loading ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin" /></div> : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((c) => (
-            <Card key={c.id} className="p-5">
-              <div className="flex items-start gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary"><BookOpen className="h-6 w-6" /></div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2"><h3 className="truncate font-bold">{c.title}</h3>{c.tag && <Badge variant="secondary">{c.tag}</Badge>}</div>
-                  <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{c.short_desc}</p>
-                  <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
-                    <span>{c.price}</span><span>•</span><span>{c.duration}</span><span>•</span>
-                    <span className="font-semibold text-foreground">{enrollCounts[c.id] || 0} enrolled</span>
-                  </div>
+            <Card key={c.id} className="overflow-hidden">
+              {c.cover_image ? (
+                <img src={c.cover_image} alt={c.title} className="h-32 w-full object-cover" />
+              ) : (
+                <div className={`h-32 w-full bg-gradient-to-br ${c.gradient} flex items-center justify-center`}>
+                  <BookOpen className="h-10 w-10 text-primary/60" />
                 </div>
-              </div>
-              <div className="mt-4 flex gap-2">
-                <Button size="sm" variant="outline" onClick={() => openEdit(c)}><Pencil className="mr-1 h-3 w-3" /> Edit</Button>
-                <Button size="sm" variant="outline" className="text-destructive hover:text-destructive" onClick={() => remove(c.id)}><Trash2 className="mr-1 h-3 w-3" /> Delete</Button>
+              )}
+              <div className="p-4">
+                <div className="flex items-center gap-2"><h3 className="truncate font-bold">{c.title}</h3>{c.tag && <Badge variant="secondary">{c.tag}</Badge>}</div>
+                <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{c.short_desc}</p>
+                <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
+                  <span>{c.price}</span><span>•</span><span>{c.duration}</span><span>•</span>
+                  <span className="font-semibold text-foreground">{enrollCounts[c.id] || 0} enrolled</span>
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <Button size="sm" variant="outline" className="flex-1" onClick={() => openEdit(c)}><Pencil className="mr-1 h-3 w-3" /> Edit</Button>
+                  <Button size="sm" variant="outline" className="text-destructive hover:text-destructive" onClick={() => remove(c.id)}><Trash2 className="h-3 w-3" /></Button>
+                </div>
               </div>
             </Card>
           ))}
