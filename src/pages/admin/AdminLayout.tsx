@@ -80,7 +80,7 @@ const AppSidebar = () => {
                           `flex items-center gap-3 rounded-lg ${
                             isActive
                               ? "bg-primary text-primary-foreground font-semibold shadow-soft"
-                              : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                              : "text-foreground hover:bg-accent hover:text-primary"
                           }`
                         }
                       >
@@ -100,7 +100,7 @@ const AppSidebar = () => {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="View Site">
-              <button onClick={() => navigate("/")} className="text-muted-foreground hover:text-foreground">
+              <button onClick={() => navigate("/")} className="text-foreground hover:bg-accent hover:text-primary">
                 <ExternalLink className="h-4 w-4" />
                 <span>View Site</span>
               </button>
@@ -113,7 +113,7 @@ const AppSidebar = () => {
             >
               <button
                 onClick={async () => { await signOut(); navigate("/"); }}
-                className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                className="text-foreground hover:bg-destructive/10 hover:text-destructive"
               >
                 <LogOut className="h-4 w-4" />
                 <span>Logout</span>
