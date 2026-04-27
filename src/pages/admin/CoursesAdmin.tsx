@@ -189,6 +189,11 @@ export default function CoursesAdmin() {
               <div><Label>Icon (Code, Database, Cpu...)</Label><Input value={editing.icon} onChange={(e) => setEditing({ ...editing, icon: e.target.value })} /></div>
               <div><Label>Sort order</Label><Input type="number" value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })} /></div>
               <div className="sm:col-span-2"><Label>Gradient classes</Label><Input value={editing.gradient} onChange={(e) => setEditing({ ...editing, gradient: e.target.value })} /></div>
+              <div className="sm:col-span-2">
+                <Label>Cover Image URL</Label>
+                <Input value={editing.cover_image} onChange={(e) => setEditing({ ...editing, cover_image: e.target.value })} placeholder="https://... (course cover photo)" />
+                {editing.cover_image && <img src={editing.cover_image} alt="cover preview" className="mt-2 h-32 w-full rounded-lg object-cover" />}
+              </div>
             </div>
           </div>
 
