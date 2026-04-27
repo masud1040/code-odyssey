@@ -18,7 +18,7 @@ type DemoClass = { title: string; url?: string; duration?: string };
 type Course = {
   id: string; title: string; short_desc: string; full_desc: string;
   price: string; price_amount: number; duration: string; students: string;
-  tag: string; gradient: string; icon: string;
+  tag: string; gradient: string; icon: string; cover_image: string;
   semesters: Semester[]; instructors: Instructor[]; demo_classes: DemoClass[]; features: string[];
   rating?: number;
   sort_order: number; published: boolean;
@@ -27,7 +27,7 @@ type Course = {
 const empty: Course = {
   id: "", title: "", short_desc: "", full_desc: "",
   price: "৳ 0", price_amount: 0, duration: "", students: "0",
-  tag: "", gradient: "from-primary/10 to-primary-glow/10", icon: "Code",
+  tag: "", gradient: "from-primary/10 to-primary-glow/10", icon: "Code", cover_image: "",
   semesters: [], instructors: [], demo_classes: [], features: [],
   rating: 4.8, sort_order: 0, published: true,
 };
