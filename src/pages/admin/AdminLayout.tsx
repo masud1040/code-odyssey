@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, BookOpen, Calendar, Sparkles, Map, Star, HelpCircle,
-  Settings, Users, LogOut, Code2, Layers, Headphones, ExternalLink, ClipboardList,
+  Settings, Users, LogOut, Code2, Layers, Headphones, ExternalLink, ClipboardList, FileText,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -34,6 +34,7 @@ const groups = [
       { to: "/admin/roadmap", label: "Roadmap", icon: Map },
       { to: "/admin/testimonials", label: "Testimonials", icon: Star },
       { to: "/admin/faqs", label: "FAQs", icon: HelpCircle },
+      { to: "/admin/pages", label: "Pages (About, Privacy…)", icon: FileText },
       { to: "/admin/settings", label: "Site Settings", icon: Settings },
     ],
   },
@@ -77,10 +78,10 @@ const AppSidebar = () => {
                         to={it.to}
                         end={(it as any).end}
                         className={({ isActive }) =>
-                          `flex items-center gap-3 rounded-lg ${
+                          `flex items-center gap-3 rounded-lg !text-foreground ${
                             isActive
-                              ? "bg-primary text-primary-foreground font-semibold shadow-soft"
-                              : "text-foreground hover:bg-accent hover:text-primary"
+                              ? "!bg-primary !text-primary-foreground font-semibold shadow-soft"
+                              : "hover:!bg-accent hover:!text-primary"
                           }`
                         }
                       >
