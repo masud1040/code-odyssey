@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import * as Icons from "lucide-react";
 import { Code2, MapPin, Mail, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { DemoAdminButton } from "@/components/DemoAdminButton";
 
@@ -41,12 +42,12 @@ export const Footer = () => {
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider">Useful Links</h4>
             <ul className="mt-4 space-y-2 text-sm text-primary-foreground/70">
-              <li><a href="#" className="transition-smooth hover:text-warning">About us</a></li>
-              <li><a href="#courses" className="transition-smooth hover:text-warning">Courses</a></li>
-              <li><a href="#" className="transition-smooth hover:text-warning">Refund policy</a></li>
-              <li><a href="#" className="transition-smooth hover:text-warning">Terms & Conditions</a></li>
-              <li><a href="#" className="transition-smooth hover:text-warning">Privacy Policy</a></li>
-              <li><a href="#" className="transition-smooth hover:text-warning">Success Stories</a></li>
+              <li><Link to="/p/about" className="transition-smooth hover:text-warning">About us</Link></li>
+              <li><a href="/#courses" className="transition-smooth hover:text-warning">Courses</a></li>
+              <li><Link to="/p/refund" className="transition-smooth hover:text-warning">Refund policy</Link></li>
+              <li><Link to="/p/terms" className="transition-smooth hover:text-warning">Terms & Conditions</Link></li>
+              <li><Link to="/p/privacy" className="transition-smooth hover:text-warning">Privacy Policy</Link></li>
+              <li><Link to="/p/success-stories" className="transition-smooth hover:text-warning">Success Stories</Link></li>
             </ul>
           </div>
 

@@ -22,6 +22,8 @@ import SettingsAdmin from "./pages/admin/SettingsAdmin";
 import SupportSessionsAdmin from "./pages/admin/SupportSessionsAdmin";
 import CourseContentAdmin from "./pages/admin/CourseContentAdmin";
 import AssignmentsAdmin from "./pages/admin/AssignmentsAdmin";
+import PagesAdmin from "./pages/admin/PagesAdmin";
+import SitePage from "./pages/SitePage";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +38,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/course/:courseId" element={<CourseDetail />} />
+            <Route path="/p/:slug" element={<SitePage />} />
             <Route path="/course/:courseId/payment" element={<ProtectedRoute><Payment /></ProtectedRoute>} />
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
@@ -51,6 +54,7 @@ const App = () => (
               <Route path="testimonials" element={<TestimonialsAdmin />} />
               <Route path="faqs" element={<FaqsAdmin />} />
               <Route path="settings" element={<SettingsAdmin />} />
+              <Route path="pages" element={<PagesAdmin />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
