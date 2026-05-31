@@ -47,7 +47,7 @@ const AppSidebar = () => {
   const { signOut } = useAuth();
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-border bg-card">
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border">
       <SidebarHeader className="border-b border-border">
         <button
           onClick={() => navigate("/")}
@@ -78,10 +78,10 @@ const AppSidebar = () => {
                         to={it.to}
                         end={(it as any).end}
                         className={({ isActive }) =>
-                          `flex items-center gap-3 rounded-lg !text-foreground ${
+                          `flex items-center gap-3 rounded-lg ${
                             isActive
-                              ? "!bg-primary !text-primary-foreground font-semibold shadow-soft"
-                              : "hover:!bg-accent hover:!text-primary"
+                              ? "bg-sidebar-primary text-sidebar-primary-foreground font-semibold shadow-soft"
+                              : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                           }`
                         }
                       >
@@ -97,11 +97,11 @@ const AppSidebar = () => {
         ))}
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-border">
+      <SidebarFooter className="border-t border-sidebar-border">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="View Site">
-              <button onClick={() => navigate("/")} className="text-foreground hover:bg-accent hover:text-primary">
+              <button onClick={() => navigate("/")} className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
                 <ExternalLink className="h-4 w-4" />
                 <span>View Site</span>
               </button>
@@ -114,7 +114,7 @@ const AppSidebar = () => {
             >
               <button
                 onClick={async () => { await signOut(); navigate("/"); }}
-                className="text-foreground hover:bg-destructive/10 hover:text-destructive"
+                className="text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive"
               >
                 <LogOut className="h-4 w-4" />
                 <span>Logout</span>
