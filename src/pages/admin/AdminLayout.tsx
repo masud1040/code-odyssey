@@ -80,8 +80,8 @@ const AppSidebar = () => {
                         className={({ isActive }) =>
                           `flex items-center gap-3 rounded-lg ${
                             isActive
-                              ? "bg-sidebar-primary text-sidebar-primary-foreground font-semibold shadow-soft"
-                              : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                              ? "!bg-primary !text-primary-foreground font-semibold shadow-soft"
+                              : "!text-slate-900 dark:!text-slate-100 hover:!bg-slate-100 dark:hover:!bg-slate-800"
                           }`
                         }
                       >
