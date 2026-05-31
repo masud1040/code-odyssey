@@ -101,7 +101,7 @@ const AppSidebar = () => {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="View Site">
-              <button onClick={() => navigate("/")} className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
+              <button onClick={() => navigate("/")} className="!text-slate-900 dark:!text-slate-100 hover:!bg-slate-100 dark:hover:!bg-slate-800">
                 <ExternalLink className="h-4 w-4" />
                 <span>View Site</span>
               </button>
