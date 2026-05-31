@@ -78,10 +78,10 @@ const AppSidebar = () => {
                         to={it.to}
                         end={(it as any).end}
                         className={({ isActive }) =>
-                          `flex items-center gap-3 rounded-lg !text-foreground ${
+                          `flex items-center gap-3 rounded-lg ${
                             isActive
-                              ? "!bg-primary !text-primary-foreground font-semibold shadow-soft"
-                              : "hover:!bg-accent hover:!text-primary"
+                              ? "bg-sidebar-primary text-sidebar-primary-foreground font-semibold shadow-soft"
+                              : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                           }`
                         }
                       >
