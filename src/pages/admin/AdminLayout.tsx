@@ -114,7 +114,7 @@ const AppSidebar = () => {
             >
               <button
                 onClick={async () => { await signOut(); navigate("/"); }}
-                className="text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive"
+                className="!text-slate-900 dark:!text-slate-100 hover:!bg-destructive/10 hover:!text-destructive"
               >
                 <LogOut className="h-4 w-4" />
                 <span>Logout</span>
