@@ -97,11 +97,11 @@ const AppSidebar = () => {
         ))}
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-border">
+      <SidebarFooter className="border-t border-sidebar-border">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild tooltip="View Site">
-              <button onClick={() => navigate("/")} className="text-foreground hover:bg-accent hover:text-primary">
+              <button onClick={() => navigate("/")} className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
                 <ExternalLink className="h-4 w-4" />
                 <span>View Site</span>
               </button>
@@ -114,7 +114,7 @@ const AppSidebar = () => {
             >
               <button
                 onClick={async () => { await signOut(); navigate("/"); }}
-                className="text-foreground hover:bg-destructive/10 hover:text-destructive"
+                className="text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive"
               >
                 <LogOut className="h-4 w-4" />
                 <span>Logout</span>
