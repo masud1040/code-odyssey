@@ -47,7 +47,7 @@ const AppSidebar = () => {
   const { signOut } = useAuth();
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-border bg-card">
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border">
       <SidebarHeader className="border-b border-border">
         <button
           onClick={() => navigate("/")}
