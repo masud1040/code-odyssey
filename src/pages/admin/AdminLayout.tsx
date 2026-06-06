@@ -37,7 +37,7 @@ const groups = [
       { to: "/admin/roadmap", label: "Roadmap", icon: Map },
       { to: "/admin/testimonials", label: "Testimonials", icon: Star },
       { to: "/admin/faqs", label: "FAQs", icon: HelpCircle },
-      { to: "/admin/pages", label: "Pages (About, Privacy…)", icon: FileText },
+      { to: "/admin/pages", label: "Pages", icon: FileText },
       { to: "/admin/settings", label: "Site Settings", icon: Settings },
     ],
   },
@@ -51,45 +51,51 @@ const AppSidebar = () => {
 
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border">
-      <SidebarHeader className="border-b border-border">
+      <SidebarHeader className="border-b border-sidebar-border px-3 py-3">
         <button
           onClick={() => navigate("/")}
-          className="flex items-center gap-2 px-2 py-2 transition-smooth hover:opacity-80"
+          className="flex w-full items-center gap-2.5 rounded-lg p-1 transition-smooth hover:bg-sidebar-accent"
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-primary shadow-soft">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-primary shadow-soft">
             <Code2 className="h-5 w-5 text-primary-foreground" />
           </div>
           {!collapsed && (
-            <div className="text-left">
-              <p className="text-sm font-extrabold leading-none">Phitron</p>
-              <p className="mt-0.5 text-[10px] uppercase tracking-wider text-muted-foreground">Admin Panel</p>
+            <div className="min-w-0 text-left">
+              <p className="truncate text-sm font-bold leading-tight text-sidebar-foreground">Phitron</p>
+              <p className="mt-0.5 truncate text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                Admin Panel
+              </p>
             </div>
           )}
         </button>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="gap-0 overflow-y-auto px-2 py-2 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-sidebar-border">
         {groups.map((g) => (
-          <SidebarGroup key={g.label}>
-            {!collapsed && <SidebarGroupLabel>{g.label}</SidebarGroupLabel>}
+          <SidebarGroup key={g.label} className="px-0 py-1">
+            {!collapsed && (
+              <SidebarGroupLabel className="px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                {g.label}
+              </SidebarGroupLabel>
+            )}
             <SidebarGroupContent>
-              <SidebarMenu>
+              <SidebarMenu className="gap-0.5">
                 {g.items.map((it) => (
                   <SidebarMenuItem key={it.to}>
-                    <SidebarMenuButton asChild tooltip={it.label}>
+                    <SidebarMenuButton asChild tooltip={it.label} className="h-9 px-2">
                       <NavLink
                         to={it.to}
                         end={(it as any).end}
                         className={({ isActive }) =>
-                          `flex items-center gap-3 rounded-lg ${
+                          `group flex items-center gap-3 rounded-md text-sm transition-all duration-150 ${
                             isActive
-                              ? "!bg-primary !text-primary-foreground font-semibold shadow-soft"
-                              : "!text-slate-900 dark:!text-slate-100 hover:!bg-slate-100 dark:hover:!bg-slate-800"
+                              ? "!bg-primary !text-primary-foreground font-medium shadow-soft"
+                              : "!text-sidebar-foreground hover:!bg-sidebar-accent hover:!text-sidebar-accent-foreground"
                           }`
                         }
                       >
-                        <it.icon className="h-4 w-4 shrink-0" />
-                        <span>{it.label}</span>
+                        <it.icon className="h-[18px] w-[18px] shrink-0" />
+                        <span className="truncate">{it.label}</span>
                       </NavLink>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -100,27 +106,27 @@ const AppSidebar = () => {
         ))}
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-sidebar-border">
-        <SidebarMenu>
+      <SidebarFooter className="border-t border-sidebar-border px-2 py-2">
+        <SidebarMenu className="gap-0.5">
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="View Site">
-              <button onClick={() => navigate("/")} className="!text-slate-900 dark:!text-slate-100 hover:!bg-slate-100 dark:hover:!bg-slate-800">
-                <ExternalLink className="h-4 w-4" />
-                <span>View Site</span>
+            <SidebarMenuButton asChild tooltip="View Site" className="h-9 px-2">
+              <button
+                onClick={() => navigate("/")}
+                className="flex w-full items-center gap-3 rounded-md text-sm !text-sidebar-foreground transition-all duration-150 hover:!bg-sidebar-accent hover:!text-sidebar-accent-foreground"
+              >
+                <ExternalLink className="h-[18px] w-[18px] shrink-0" />
+                <span className="truncate">View Site</span>
               </button>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              tooltip="Logout"
-            >
+            <SidebarMenuButton asChild tooltip="Logout" className="h-9 px-2">
               <button
                 onClick={async () => { await signOut(); navigate("/"); }}
-                className="!text-slate-900 dark:!text-slate-100 hover:!bg-destructive/10 hover:!text-destructive"
+                className="flex w-full items-center gap-3 rounded-md text-sm !text-sidebar-foreground transition-all duration-150 hover:!bg-destructive/10 hover:!text-destructive"
               >
-                <LogOut className="h-4 w-4" />
-                <span>Logout</span>
+                <LogOut className="h-[18px] w-[18px] shrink-0" />
+                <span className="truncate">Logout</span>
               </button>
             </SidebarMenuButton>
           </SidebarMenuItem>
