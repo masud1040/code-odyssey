@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, BookOpen, Calendar, Sparkles, Map, Star, HelpCircle,
-  Settings, Users, LogOut, Code2, Layers, Headphones, ExternalLink, ClipboardList, FileText,
+  Settings, Users, LogOut, Code2, Layers, Headphones, ExternalLink, ClipboardList, FileText, Inbox,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -14,7 +14,10 @@ import { Button } from "@/components/ui/button";
 const groups = [
   {
     label: "Overview",
-    items: [{ to: "/admin", end: true, label: "Dashboard", icon: LayoutDashboard }],
+    items: [
+      { to: "/admin", end: true, label: "Dashboard", icon: LayoutDashboard },
+      { to: "/admin/messages", label: "Messages", icon: Inbox },
+    ],
   },
   {
     label: "Courses",

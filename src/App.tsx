@@ -23,7 +23,9 @@ import SupportSessionsAdmin from "./pages/admin/SupportSessionsAdmin";
 import CourseContentAdmin from "./pages/admin/CourseContentAdmin";
 import AssignmentsAdmin from "./pages/admin/AssignmentsAdmin";
 import PagesAdmin from "./pages/admin/PagesAdmin";
+import MessagesAdmin from "./pages/admin/MessagesAdmin";
 import SitePage from "./pages/SitePage";
+import { FloatingSupport } from "./components/FloatingSupport";
 
 const queryClient = new QueryClient();
 
@@ -55,9 +57,11 @@ const App = () => (
               <Route path="faqs" element={<FaqsAdmin />} />
               <Route path="settings" element={<SettingsAdmin />} />
               <Route path="pages" element={<PagesAdmin />} />
+              <Route path="messages" element={<MessagesAdmin />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <FloatingSupport />
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
