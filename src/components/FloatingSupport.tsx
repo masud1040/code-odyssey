@@ -107,7 +107,8 @@ export const FloatingSupport = () => {
       return;
     }
     setSubmitting(true);
-    const { error } = await supabase.from("contact_messages").insert(parsed.data);
+    const { name, email, phone, message } = parsed.data;
+    const { error } = await supabase.from("contact_messages").insert({ name, email, phone, message });
     setSubmitting(false);
     if (error) return toast({ title: "Error", description: error.message, variant: "destructive" });
     setSubmitted(true);
