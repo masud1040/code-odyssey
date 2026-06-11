@@ -73,7 +73,7 @@ const Auth = () => {
             <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-primary shadow-soft">
               <Code2 className="h-6 w-6 text-primary-foreground" />
             </div>
-            <h1 className="text-2xl font-extrabold">Welcome to Phitron</h1>
+            <h1 className="text-2xl font-extrabold">Welcome to Hottered</h1>
             <p className="mt-1 text-sm text-muted-foreground">Programming শেখার জার্নি শুরু করো</p>
           </div>
 

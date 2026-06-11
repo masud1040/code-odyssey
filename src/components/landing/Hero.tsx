@@ -88,7 +88,7 @@ export const Hero = () => {
 
         <div className="mx-auto mt-12 max-w-4xl animate-fade-up" style={{ animationDelay: "0.4s" }}>
           <div className="relative overflow-hidden rounded-3xl border border-primary/10 bg-gradient-to-br from-primary/5 to-primary-glow/5 shadow-elegant">
-            <img src={heroImg} alt="CSE Fundamentals with Phitron" width={1280} height={1024} className="w-full object-cover" />
+            <img src={heroImg} alt="ZEMON CSE Fundamentals With Hottered" width={1280} height={1024} className="w-full object-cover" />
             <button className="absolute inset-0 flex items-center justify-center group" aria-label="Play intro video" onClick={() => setDemoOpen(true)}>
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-background/90 shadow-elegant backdrop-blur transition-bounce group-hover:scale-110 md:h-20 md:w-20">
                 <PlayCircle className="h-10 w-10 text-primary md:h-12 md:w-12" />
