@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { DemoAdminButton } from "@/components/DemoAdminButton";
 
 export const Footer = () => {
-  const [settings, setSettings] = useState<any>({ company_name: "Phitron", phone: "", email: "", address: "", trade_license: "", helpline: "", tagline: "" });
+  const [settings, setSettings] = useState<any>({ company_name: "Hottered", phone: "", email: "", address: "", trade_license: "", helpline: "", tagline: "" });
   const [socials, setSocials] = useState<{ id: string; platform: string; url: string }[]>([]);
 
   useEffect(() => {

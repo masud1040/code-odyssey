@@ -13,7 +13,7 @@ export const DemoAdminButton = () => {
 
   const enter = async () => {
     setBusy(true);
-    const DEMO_EMAIL = "demo-admin@phitron.local";
+    const DEMO_EMAIL = "demo-admin@hottered.local";
     const DEMO_PASS = "demo-admin-password-2026";
     let userId = user?.id;
     if (!userId) {

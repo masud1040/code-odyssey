@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, BookOpen, Calendar, Sparkles, Map, Star, HelpCircle,
-  Settings, Users, LogOut, Code2, Layers, Headphones, ExternalLink, ClipboardList, FileText, Inbox,
+  Settings, Users, LogOut, Code2, Layers, Headphones, ExternalLink, ClipboardList, FileText, Inbox, GraduationCap,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -37,6 +37,7 @@ const groups = [
       { to: "/admin/roadmap", label: "Roadmap", icon: Map },
       { to: "/admin/testimonials", label: "Testimonials", icon: Star },
       { to: "/admin/faqs", label: "FAQs", icon: HelpCircle },
+      { to: "/admin/instructors", label: "Instructors", icon: GraduationCap },
       { to: "/admin/pages", label: "Pages", icon: FileText },
       { to: "/admin/settings", label: "Site Settings", icon: Settings },
     ],
@@ -61,7 +62,7 @@ const AppSidebar = () => {
           </div>
           {!collapsed && (
             <div className="min-w-0 text-left">
-              <p className="truncate text-sm font-bold leading-tight text-sidebar-foreground">Phitron</p>
+              <p className="truncate text-sm font-bold leading-tight text-sidebar-foreground">Hottered</p>
               <p className="mt-0.5 truncate text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
                 Admin Panel
               </p>

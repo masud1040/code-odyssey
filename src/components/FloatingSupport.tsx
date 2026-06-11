@@ -25,7 +25,7 @@ export const FloatingSupport = () => {
 
   // Chat state
   const [messages, setMessages] = useState<ChatMsg[]>([
-    { role: "assistant", content: "হ্যালো! 👋 আমি Phitron-এর AI সাহায্যকারী। কীভাবে সাহায্য করতে পারি?" },
+    { role: "assistant", content: "হ্যালো! 👋 আমি Hottered-এর AI সাহায্যকারী। কীভাবে সাহায্য করতে পারি?" },
   ]);
   const [chatInput, setChatInput] = useState("");
   const [streaming, setStreaming] = useState(false);

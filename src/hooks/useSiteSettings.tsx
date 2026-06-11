@@ -21,7 +21,7 @@ export type SiteSettings = {
 };
 
 const DEFAULTS: SiteSettings = {
-  id: "main", company_name: "Phitron", tagline: "", phone: "", email: "", address: "",
+  id: "main", company_name: "Hottered", tagline: "", phone: "", email: "", address: "",
   trade_license: "", helpline: "",
   hero_badge: "Enrollment Open · ব্যাচ ৮", hero_badge_status: "open",
   next_batch_start: "September 10, 2026", next_batch_end: "September 24, 2026",

@@ -24,6 +24,7 @@ import CourseContentAdmin from "./pages/admin/CourseContentAdmin";
 import AssignmentsAdmin from "./pages/admin/AssignmentsAdmin";
 import PagesAdmin from "./pages/admin/PagesAdmin";
 import MessagesAdmin from "./pages/admin/MessagesAdmin";
+import InstructorsAdmin from "./pages/admin/InstructorsAdmin";
 import SitePage from "./pages/SitePage";
 import { FloatingSupport } from "./components/FloatingSupport";
 
@@ -58,6 +59,7 @@ const App = () => (
               <Route path="settings" element={<SettingsAdmin />} />
               <Route path="pages" element={<PagesAdmin />} />
               <Route path="messages" element={<MessagesAdmin />} />
+              <Route path="instructors" element={<InstructorsAdmin />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
