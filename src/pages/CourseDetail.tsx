@@ -203,8 +203,11 @@ const CourseDetail = () => {
 
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur md:hidden">
         <div className="flex items-center justify-between gap-3">
-          <div><p className="text-xl font-extrabold text-primary">{course.price}</p><p className="text-xs text-muted-foreground">{course.duration}</p></div>
-          <Button className="bg-gradient-primary shadow-elegant" onClick={() => navigate(`/course/${course.id}/payment`)}>Enroll Now <ArrowRight className="ml-1 h-4 w-4" /></Button>
+          <div><p className={`text-xl font-extrabold ${course.isFree ? "text-success" : "text-primary"}`}>{course.isFree ? "Free" : course.price}</p><p className="text-xs text-muted-foreground">{course.duration}</p></div>
+          <Button className={`shadow-elegant ${course.isFree ? "bg-success hover:bg-success/90" : "bg-gradient-primary"}`} onClick={handleEnroll} disabled={enrolling}>
+            {enrolling ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : null}
+            {course.isFree ? "Enroll Free" : "Enroll Now"} <ArrowRight className="ml-1 h-4 w-4" />
+          </Button>
         </div>
       </div>
 
