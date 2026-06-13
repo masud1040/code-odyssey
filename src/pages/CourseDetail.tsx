@@ -4,19 +4,57 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Users, ArrowRight, ArrowLeft, CheckCircle2, PlayCircle, Star, Loader2, Calendar } from "lucide-react";
+import { Clock, Users, ArrowRight, ArrowLeft, CheckCircle2, PlayCircle, Star, Loader2, Calendar, Sparkles } from "lucide-react";
 import { DemoClassModal } from "@/components/DemoClassModal";
 import { supabase } from "@/integrations/supabase/client";
 import { adaptCourse, AdaptedCourse, DBCourse } from "@/lib/courseAdapter";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
 
 const CourseDetail = () => {
   const { courseId } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const { toast } = useToast();
   const [course, setCourse] = useState<AdaptedCourse | null>(null);
   const [batches, setBatches] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeSemester, setActiveSemester] = useState(0);
   const [demoOpen, setDemoOpen] = useState(false);
+  const [enrolling, setEnrolling] = useState(false);
+
+  const handleEnroll = async () => {
+    if (!course) return;
+    if (!course.isFree) {
+      navigate(`/course/${course.id}/payment`);
+      return;
+    }
+    if (!user) {
+      navigate(`/auth?redirect=/course/${course.id}`);
+      return;
+    }
+    setEnrolling(true);
+    const { error } = await supabase.from("enrollments").insert({
+      user_id: user.id,
+      course_id: course.id,
+      user_email: user.email,
+      amount: 0,
+      payment_method: "free",
+      transaction_id: `FREE-${Date.now()}`,
+      status: "active",
+    });
+    setEnrolling(false);
+    if (error) {
+      if (error.code === "23505") {
+        toast({ title: "Already enrolled", description: "Going to your class..." });
+        navigate("/my-class");
+        return;
+      }
+      return toast({ title: "Error", description: error.message, variant: "destructive" });
+    }
+    toast({ title: "Enrolled! ✅", description: "তুমি এই free কোর্স এ enroll হয়েছ" });
+    navigate("/my-class");
+  };
 
   useEffect(() => {
     if (!courseId) return;
