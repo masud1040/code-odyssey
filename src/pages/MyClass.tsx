@@ -44,7 +44,7 @@ const DAY_LABEL = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const TYPE_ICON = { video: Video, text: FileText, quiz: HelpCircle, assignment: ClipboardList };
 
-const Dashboard = () => {
+const MyClass = () => {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -488,7 +488,7 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default MyClass;
 
 // ====================================================================
 // LessonRenderer — renders different lesson types with interactivity

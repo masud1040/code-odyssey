@@ -20,6 +20,7 @@ export type DBCourse = {
   features: any;
   sort_order: number;
   published: boolean;
+  is_free?: boolean;
 };
 
 export const iconFor = (name: string) => (Icons as any)[name] || Code;
@@ -38,6 +39,7 @@ export const adaptCourse = (c: DBCourse) => ({
   coverImage: c.cover_image || "",
   icon: iconFor(c.icon),
   iconName: c.icon,
+  isFree: !!(c as any).is_free || Number(c.price_amount) === 0,
   semesters: Array.isArray(c.semesters) ? c.semesters : [],
   instructors: Array.isArray(c.instructors) ? c.instructors : [],
   demoClasses: Array.isArray(c.demo_classes) ? c.demo_classes : [],
