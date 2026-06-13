@@ -39,7 +39,9 @@ export const Courses = () => {
                     ) : (
                       <Icon className="h-16 w-16 text-primary opacity-80 transition-bounce group-hover:scale-110" strokeWidth={1.5} />
                     )}
-                    {c.tag && <Badge className="absolute right-3 top-3 bg-background text-primary shadow-soft">{c.tag}</Badge>}
+                    {c.isFree
+                      ? <Badge className="absolute right-3 top-3 bg-success text-success-foreground shadow-soft">FREE</Badge>
+                      : c.tag && <Badge className="absolute right-3 top-3 bg-background text-primary shadow-soft">{c.tag}</Badge>}
                   </div>
                   <div className="p-6">
                     <h3 className="text-lg font-bold leading-snug">{c.title}</h3>
@@ -49,8 +51,8 @@ export const Courses = () => {
                       <span className="inline-flex items-center gap-1.5"><Users className="h-3.5 w-3.5" /> {c.students}</span>
                     </div>
                     <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-                      <p className="text-xl font-extrabold text-primary">{c.price}</p>
-                      <Button size="sm" variant="ghost" className="group/btn text-primary hover:bg-primary/10">Enroll <ArrowRight className="ml-1 h-4 w-4 transition-smooth group-hover/btn:translate-x-1" /></Button>
+                      <p className={`text-xl font-extrabold ${c.isFree ? "text-success" : "text-primary"}`}>{c.isFree ? "Free" : c.price}</p>
+                      <Button size="sm" variant="ghost" className="group/btn text-primary hover:bg-primary/10">{c.isFree ? "Enroll Free" : "Enroll"} <ArrowRight className="ml-1 h-4 w-4 transition-smooth group-hover/btn:translate-x-1" /></Button>
                     </div>
                   </div>
                 </article>

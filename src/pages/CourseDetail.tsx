@@ -4,19 +4,57 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Users, ArrowRight, ArrowLeft, CheckCircle2, PlayCircle, Star, Loader2, Calendar } from "lucide-react";
+import { Clock, Users, ArrowRight, ArrowLeft, CheckCircle2, PlayCircle, Star, Loader2, Calendar, Sparkles } from "lucide-react";
 import { DemoClassModal } from "@/components/DemoClassModal";
 import { supabase } from "@/integrations/supabase/client";
 import { adaptCourse, AdaptedCourse, DBCourse } from "@/lib/courseAdapter";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
 
 const CourseDetail = () => {
   const { courseId } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const { toast } = useToast();
   const [course, setCourse] = useState<AdaptedCourse | null>(null);
   const [batches, setBatches] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeSemester, setActiveSemester] = useState(0);
   const [demoOpen, setDemoOpen] = useState(false);
+  const [enrolling, setEnrolling] = useState(false);
+
+  const handleEnroll = async () => {
+    if (!course) return;
+    if (!course.isFree) {
+      navigate(`/course/${course.id}/payment`);
+      return;
+    }
+    if (!user) {
+      navigate(`/auth?redirect=/course/${course.id}`);
+      return;
+    }
+    setEnrolling(true);
+    const { error } = await supabase.from("enrollments").insert({
+      user_id: user.id,
+      course_id: course.id,
+      user_email: user.email,
+      amount: 0,
+      payment_method: "free",
+      transaction_id: `FREE-${Date.now()}`,
+      status: "active",
+    });
+    setEnrolling(false);
+    if (error) {
+      if (error.code === "23505") {
+        toast({ title: "Already enrolled", description: "Going to your class..." });
+        navigate("/my-class");
+        return;
+      }
+      return toast({ title: "Error", description: error.message, variant: "destructive" });
+    }
+    toast({ title: "Enrolled! ✅", description: "তুমি এই free কোর্স এ enroll হয়েছ" });
+    navigate("/my-class");
+  };
 
   useEffect(() => {
     if (!courseId) return;
@@ -56,7 +94,7 @@ const CourseDetail = () => {
           <Button variant="ghost" size="sm" onClick={() => navigate("/")} className="mb-6 text-muted-foreground hover:text-foreground"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Courses</Button>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
             <div className="flex-1">
-              {course.tag && <Badge className="mb-3 bg-primary/10 text-primary">{course.tag}</Badge>}
+              {course.isFree ? <Badge className="mb-3 bg-success/15 text-success">FREE COURSE</Badge> : course.tag && <Badge className="mb-3 bg-primary/10 text-primary">{course.tag}</Badge>}
               <h1 className="text-3xl font-extrabold md:text-4xl lg:text-5xl">{course.title}</h1>
               <p className="mt-4 max-w-2xl text-muted-foreground">{course.fullDesc}</p>
               <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
@@ -65,8 +103,10 @@ const CourseDetail = () => {
                 <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 text-warning" /> 4.8/5 rating</span>
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button size="lg" className="group bg-gradient-primary shadow-elegant" onClick={() => navigate(`/course/${course.id}/payment`)}>
-                  Enroll Now — {course.price}<ArrowRight className="ml-2 h-4 w-4 transition-smooth group-hover:translate-x-1" />
+                <Button size="lg" className={`group shadow-elegant ${course.isFree ? "bg-success hover:bg-success/90" : "bg-gradient-primary"}`} onClick={handleEnroll} disabled={enrolling}>
+                  {enrolling ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : course.isFree ? <Sparkles className="mr-2 h-4 w-4" /> : null}
+                  {course.isFree ? "Enroll Free Now" : `Enroll Now — ${course.price}`}
+                  {!enrolling && <ArrowRight className="ml-2 h-4 w-4 transition-smooth group-hover:translate-x-1" />}
                 </Button>
                 <Button size="lg" variant="outline" className="border-primary/30 hover:bg-primary/5" onClick={() => setDemoOpen(true)}>
                   <PlayCircle className="mr-2 h-4 w-4" /> Watch Demo Class
@@ -163,8 +203,11 @@ const CourseDetail = () => {
 
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur md:hidden">
         <div className="flex items-center justify-between gap-3">
-          <div><p className="text-xl font-extrabold text-primary">{course.price}</p><p className="text-xs text-muted-foreground">{course.duration}</p></div>
-          <Button className="bg-gradient-primary shadow-elegant" onClick={() => navigate(`/course/${course.id}/payment`)}>Enroll Now <ArrowRight className="ml-1 h-4 w-4" /></Button>
+          <div><p className={`text-xl font-extrabold ${course.isFree ? "text-success" : "text-primary"}`}>{course.isFree ? "Free" : course.price}</p><p className="text-xs text-muted-foreground">{course.duration}</p></div>
+          <Button className={`shadow-elegant ${course.isFree ? "bg-success hover:bg-success/90" : "bg-gradient-primary"}`} onClick={handleEnroll} disabled={enrolling}>
+            {enrolling ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : null}
+            {course.isFree ? "Enroll Free" : "Enroll Now"} <ArrowRight className="ml-1 h-4 w-4" />
+          </Button>
         </div>
       </div>
 

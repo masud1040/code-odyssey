@@ -68,12 +68,17 @@ const Payment = () => {
         supabase.from("courses").select("*").eq("id", courseId).maybeSingle(),
         supabase.from("batches").select("*").eq("course_id", courseId).eq("status", "upcoming").order("start_date"),
       ]);
-      setCourse(c.data ? adaptCourse(c.data as DBCourse) : null);
+      const adapted = c.data ? adaptCourse(c.data as DBCourse) : null;
+      if (adapted?.isFree) {
+        navigate(`/course/${courseId}`, { replace: true });
+        return;
+      }
+      setCourse(adapted);
       setBatches(b.data || []);
       if (b.data?.[0]) setBatchId(b.data[0].id);
       setLoading(false);
     })();
-  }, [courseId]);
+  }, [courseId, navigate]);
 
   if (loading) return <div className="flex min-h-screen items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>;
 

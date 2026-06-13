@@ -219,6 +219,7 @@ export type Database = {
           icon: string
           id: string
           instructors: Json
+          is_free: boolean
           price: string
           price_amount: number
           published: boolean
@@ -242,6 +243,7 @@ export type Database = {
           icon?: string
           id: string
           instructors?: Json
+          is_free?: boolean
           price?: string
           price_amount?: number
           published?: boolean
@@ -265,6 +267,7 @@ export type Database = {
           icon?: string
           id?: string
           instructors?: Json
+          is_free?: boolean
           price?: string
           price_amount?: number
           published?: boolean
