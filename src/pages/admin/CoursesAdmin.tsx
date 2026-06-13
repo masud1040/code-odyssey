@@ -21,7 +21,7 @@ type Course = {
   tag: string; gradient: string; icon: string; cover_image: string;
   semesters: Semester[]; instructors: Instructor[]; demo_classes: DemoClass[]; features: string[];
   rating?: number;
-  sort_order: number; published: boolean;
+  sort_order: number; published: boolean; is_free: boolean;
 };
 
 const empty: Course = {
@@ -29,7 +29,7 @@ const empty: Course = {
   price: "৳ 0", price_amount: 0, duration: "", students: "0",
   tag: "", gradient: "from-primary/10 to-primary-glow/10", icon: "Code", cover_image: "",
   semesters: [], instructors: [], demo_classes: [], features: [],
-  rating: 4.8, sort_order: 0, published: true,
+  rating: 4.8, sort_order: 0, published: true, is_free: false,
 };
 
 // Tag/keyword-style chip input
@@ -188,6 +188,7 @@ export default function CoursesAdmin() {
               <div><Label>Tag</Label><Input value={editing.tag} onChange={(e) => setEditing({ ...editing, tag: e.target.value })} placeholder="Bestseller" /></div>
               <div><Label>Icon (Code, Database, Cpu...)</Label><Input value={editing.icon} onChange={(e) => setEditing({ ...editing, icon: e.target.value })} /></div>
               <div><Label>Sort order</Label><Input type="number" value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })} /></div>
+              <div className="flex items-end gap-2"><label className="flex items-center gap-2 text-sm font-medium"><input type="checkbox" checked={!!editing.is_free} onChange={(e) => setEditing({ ...editing, is_free: e.target.checked, price: e.target.checked ? "Free" : editing.price, price_amount: e.target.checked ? 0 : editing.price_amount })} /> Free course</label></div>
               <div className="sm:col-span-2"><Label>Gradient classes</Label><Input value={editing.gradient} onChange={(e) => setEditing({ ...editing, gradient: e.target.value })} /></div>
               <div className="sm:col-span-2">
                 <Label>Cover Image URL</Label>
