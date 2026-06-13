@@ -1,0 +1,17 @@
+-- Add is_free flag to courses
+ALTER TABLE public.courses ADD COLUMN IF NOT EXISTS is_free boolean NOT NULL DEFAULT false;
+
+-- Seed 10 free courses
+INSERT INTO public.courses (id, title, short_desc, full_desc, price, price_amount, duration, students, tag, gradient, icon, is_free, sort_order, published, rating)
+VALUES
+  ('free-basic-programming', 'Basic Programming for Beginners', 'C ও Python দিয়ে programming এর হাতেখড়ি — একদম শূন্য থেকে।', 'এই ফ্রি কোর্সে তুমি শিখবে programming এর basic concepts — variables, loops, conditions, functions। C ও Python দুটোতেই হাতে কলমে practice।', 'Free', 0, '4 weeks', '500+', 'Free', 'from-primary/10 to-primary-glow/10', 'Code', true, 100, true, 4.7),
+  ('free-office-management', 'Office Management (MS Office)', 'Word, Excel, PowerPoint — অফিস কাজের essential skills।', 'এই কোর্সে শিখবে Microsoft Word, Excel ও PowerPoint এর সব প্রয়োজনীয় feature। Office কাজের জন্য একদম perfect।', 'Free', 0, '3 weeks', '700+', 'Free', 'from-success/10 to-primary/10', 'FileText', true, 101, true, 4.6),
+  ('free-graphic-design', 'Graphic Design Basics', 'Canva ও Photoshop দিয়ে design শুরু করো।', 'Logo, poster, social media banner — সব কিছু design করতে শেখো এই ফ্রি কোর্স থেকে।', 'Free', 0, '5 weeks', '600+', 'Free', 'from-warning/10 to-destructive/10', 'Palette', true, 102, true, 4.8),
+  ('free-english-speaking', 'English Speaking Practice', 'Daily conversation থেকে interview English — সব এখানে।', 'এই কোর্সে শিখবে কিভাবে fluently English বলতে হয়। Pronunciation, grammar ও confidence সব কিছু।', 'Free', 0, '6 weeks', '900+', 'Free', 'from-primary/10 to-success/10', 'MessageCircle', true, 103, true, 4.5),
+  ('free-freelancing-101', 'Freelancing 101', 'Fiverr, Upwork এ কিভাবে কাজ শুরু করবে — A to Z gaide।', 'এই ফ্রি কোর্স থেকে শিখবে কিভাবে freelance career শুরু করতে হয়, profile setup, gig তৈরি, client communication সব।', 'Free', 0, '4 weeks', '450+', 'Free', 'from-success/10 to-warning/10', 'Briefcase', true, 104, true, 4.6),
+  ('free-digital-marketing', 'Digital Marketing Basics', 'SEO, Social media, Ads — digital marketing এর ভিত্তি।', 'এই কোর্সে শিখবে digital marketing এর সব মৌলিক বিষয় — SEO, Facebook ads, content marketing।', 'Free', 0, '5 weeks', '550+', 'Free', 'from-warning/10 to-primary/10', 'TrendingUp', true, 105, true, 4.7),
+  ('free-web-design', 'Web Design with HTML & CSS', 'Beautiful website তৈরি করো HTML ও CSS দিয়ে।', 'এই ফ্রি কোর্স থেকে শিখবে modern responsive website তৈরির basics — HTML5, CSS3, Flexbox, Grid।', 'Free', 0, '4 weeks', '800+', 'Free', 'from-primary/10 to-primary-glow/10', 'Globe', true, 106, true, 4.8),
+  ('free-video-editing', 'Video Editing for YouTube', 'CapCut ও Premiere Pro দিয়ে professional video editing।', 'YouTube video, reels, shorts — সব কিছু edit করতে শেখো এই ফ্রি কোর্সে।', 'Free', 0, '4 weeks', '650+', 'Free', 'from-destructive/10 to-warning/10', 'Video', true, 107, true, 4.6),
+  ('free-data-entry', 'Data Entry & Typing Mastery', 'Fast typing ও accurate data entry skills।', 'এই কোর্সে শিখবে দ্রুত ও সঠিকভাবে typing করার technique এবং data entry এর সব professional skills।', 'Free', 0, '3 weeks', '400+', 'Free', 'from-primary/10 to-success/10', 'Keyboard', true, 108, true, 4.5),
+  ('free-ai-tools', 'AI Tools for Daily Use', 'ChatGPT, Midjourney, Gemini — AI tools এর practical use।', 'এই ফ্রি কোর্সে শিখবে কিভাবে modern AI tools ব্যবহার করে কাজের গতি বাড়াবে এবং productivity দ্বিগুণ করবে।', 'Free', 0, '3 weeks', '1000+', 'Free', 'from-success/10 to-primary-glow/10', 'Sparkles', true, 109, true, 4.9)
+ON CONFLICT (id) DO NOTHING;
