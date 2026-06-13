@@ -94,7 +94,7 @@ const CourseDetail = () => {
           <Button variant="ghost" size="sm" onClick={() => navigate("/")} className="mb-6 text-muted-foreground hover:text-foreground"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Courses</Button>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
             <div className="flex-1">
-              {course.tag && <Badge className="mb-3 bg-primary/10 text-primary">{course.tag}</Badge>}
+              {course.isFree ? <Badge className="mb-3 bg-success/15 text-success">FREE COURSE</Badge> : course.tag && <Badge className="mb-3 bg-primary/10 text-primary">{course.tag}</Badge>}
               <h1 className="text-3xl font-extrabold md:text-4xl lg:text-5xl">{course.title}</h1>
               <p className="mt-4 max-w-2xl text-muted-foreground">{course.fullDesc}</p>
               <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
@@ -103,8 +103,10 @@ const CourseDetail = () => {
                 <span className="inline-flex items-center gap-1.5"><Star className="h-4 w-4 text-warning" /> 4.8/5 rating</span>
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button size="lg" className="group bg-gradient-primary shadow-elegant" onClick={() => navigate(`/course/${course.id}/payment`)}>
-                  Enroll Now — {course.price}<ArrowRight className="ml-2 h-4 w-4 transition-smooth group-hover:translate-x-1" />
+                <Button size="lg" className={`group shadow-elegant ${course.isFree ? "bg-success hover:bg-success/90" : "bg-gradient-primary"}`} onClick={handleEnroll} disabled={enrolling}>
+                  {enrolling ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : course.isFree ? <Sparkles className="mr-2 h-4 w-4" /> : null}
+                  {course.isFree ? "Enroll Free Now" : `Enroll Now — ${course.price}`}
+                  {!enrolling && <ArrowRight className="ml-2 h-4 w-4 transition-smooth group-hover:translate-x-1" />}
                 </Button>
                 <Button size="lg" variant="outline" className="border-primary/30 hover:bg-primary/5" onClick={() => setDemoOpen(true)}>
                   <PlayCircle className="mr-2 h-4 w-4" /> Watch Demo Class
