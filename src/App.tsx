@@ -12,6 +12,7 @@ import CourseDetail from "./pages/CourseDetail.tsx";
 import Payment from "./pages/Payment.tsx";
 import Auth from "./pages/Auth.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
+import MyClass from "./pages/MyClass.tsx";
 import { AdminLayout } from "./pages/admin/AdminLayout";
 import Overview from "./pages/admin/Overview";
 import CoursesAdmin from "./pages/admin/CoursesAdmin";
@@ -44,6 +45,7 @@ const App = () => (
             <Route path="/p/:slug" element={<SitePage />} />
             <Route path="/course/:courseId/payment" element={<ProtectedRoute><Payment /></ProtectedRoute>} />
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+            <Route path="/my-class" element={<ProtectedRoute><MyClass /></ProtectedRoute>} />
             <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
               <Route index element={<Overview />} />
               <Route path="courses" element={<CoursesAdmin />} />
