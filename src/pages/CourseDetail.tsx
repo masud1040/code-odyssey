@@ -69,7 +69,13 @@ const CourseDetail = () => {
     })();
   }, [courseId]);
 
-  if (loading) return <div className="flex min-h-screen items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>;
+  if (loading) return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <div className="container mx-auto px-4 py-20" />
+      <Footer />
+    </div>
+  );
 
   if (!course) {
     return (

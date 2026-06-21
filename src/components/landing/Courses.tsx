@@ -12,7 +12,7 @@ export const Courses = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    supabase.from("courses").select("*").eq("published", true).order("sort_order").then(({ data }) => {
+    supabase.from("courses").select("*").eq("published", true).eq("is_free", false).order("sort_order").then(({ data }) => {
       setList(((data as DBCourse[]) || []).map(adaptCourse));
       setLoading(false);
     });
