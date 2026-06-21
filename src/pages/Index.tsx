@@ -2,6 +2,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Hero } from "@/components/landing/Hero";
 import { Stats } from "@/components/landing/Stats";
 import { Courses } from "@/components/landing/Courses";
+import { FreeCourses } from "@/components/landing/FreeCourses";
 import { Instructors } from "@/components/landing/Instructors";
 import { Features } from "@/components/landing/Features";
 import { Roadmap } from "@/components/landing/Roadmap";
@@ -18,6 +19,7 @@ const Index = () => {
         <Hero />
         <Stats />
         <Courses />
+        <FreeCourses />
         <Instructors />
         <Features />
         <Roadmap />
