@@ -21,7 +21,7 @@ const contactSchema = z.object({
 // Renders assistant markdown-ish text. Turns [label](tel:xxx) into a Call button,
 // [label](https://...) into an external link, and bare URLs/tel: into clickable links.
 function renderRichMessage(text: string) {
-  const nodes: React.ReactNode[] = [];
+  const nodes: ReactNode[] = [];
   const regex = /\[([^\]]+)\]\((tel:[^)]+|https?:\/\/[^)]+|mailto:[^)]+)\)|(https?:\/\/[^\s)]+)|(tel:\+?[\d\s-]+)/g;
   let last = 0;
   let m: RegExpExecArray | null;
