@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X, Bot, Mail, Send, Loader2, CheckCircle2 } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { MessageCircle, X, Bot, Mail, Send, Loader2, CheckCircle2, Phone, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,6 +17,54 @@ const contactSchema = z.object({
   phone: z.string().trim().min(5, "Phone required").max(30),
   message: z.string().trim().min(1, "Message required").max(2000),
 });
+
+// Renders assistant markdown-ish text. Turns [label](tel:xxx) into a Call button,
+// [label](https://...) into an external link, and bare URLs/tel: into clickable links.
+function renderRichMessage(text: string) {
+  const nodes: ReactNode[] = [];
+  const regex = /\[([^\]]+)\]\((tel:[^)]+|https?:\/\/[^)]+|mailto:[^)]+)\)|(https?:\/\/[^\s)]+)|(tel:\+?[\d\s-]+)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let key = 0;
+  while ((m = regex.exec(text)) !== null) {
+    if (m.index > last) nodes.push(text.slice(last, m.index));
+    const [full, label, url, bareHttp, bareTel] = m;
+    const href = url || bareHttp || bareTel;
+    const lbl = label || href;
+    if (href.startsWith("tel:")) {
+      nodes.push(
+        <a
+          key={key++}
+          href={href}
+          className="my-1 inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm transition-all hover:opacity-90"
+        >
+          <Phone className="h-3.5 w-3.5" /> {lbl.replace(/^\[?📞\s*/, "") || "Call Us"}
+        </a>
+      );
+    } else if (href.startsWith("mailto:")) {
+      nodes.push(
+        <a key={key++} href={href} className="inline-flex items-center gap-1 text-primary underline underline-offset-2">
+          <Mail className="h-3 w-3" /> {lbl}
+        </a>
+      );
+    } else {
+      nodes.push(
+        <a
+          key={key++}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-primary underline underline-offset-2"
+        >
+          {lbl} <ExternalLink className="h-3 w-3" />
+        </a>
+      );
+    }
+    last = m.index + full.length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return <>{nodes}</>;
+}
 
 export const FloatingSupport = () => {
   const { toast } = useToast();
@@ -56,7 +104,7 @@ export const FloatingSupport = () => {
           "Content-Type": "application/json",
           Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
         },
-        body: JSON.stringify({ messages: newMsgs }),
+        body: JSON.stringify({ messages: newMsgs, origin: window.location.origin }),
       });
       if (!res.ok || !res.body) {
         const err = await res.json().catch(() => ({ error: "Request failed" }));
@@ -198,13 +246,15 @@ export const FloatingSupport = () => {
                 {messages.map((m, i) => (
                   <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                     <div
-                      className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm ${
+                      className={`max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-sm ${
                         m.role === "user"
                           ? "rounded-br-sm bg-primary text-primary-foreground"
                           : "rounded-bl-sm bg-card text-foreground shadow-sm"
                       }`}
                     >
-                      {m.content || (streaming && i === messages.length - 1 ? "…" : "")}
+                      {m.content
+                        ? renderRichMessage(m.content)
+                        : (streaming && i === messages.length - 1 ? "…" : "")}
                     </div>
                   </div>
                 ))}
