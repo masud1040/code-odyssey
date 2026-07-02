@@ -18,6 +18,54 @@ const contactSchema = z.object({
   message: z.string().trim().min(1, "Message required").max(2000),
 });
 
+// Renders assistant markdown-ish text. Turns [label](tel:xxx) into a Call button,
+// [label](https://...) into an external link, and bare URLs/tel: into clickable links.
+function renderRichMessage(text: string) {
+  const nodes: React.ReactNode[] = [];
+  const regex = /\[([^\]]+)\]\((tel:[^)]+|https?:\/\/[^)]+|mailto:[^)]+)\)|(https?:\/\/[^\s)]+)|(tel:\+?[\d\s-]+)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let key = 0;
+  while ((m = regex.exec(text)) !== null) {
+    if (m.index > last) nodes.push(text.slice(last, m.index));
+    const [full, label, url, bareHttp, bareTel] = m;
+    const href = url || bareHttp || bareTel;
+    const lbl = label || href;
+    if (href.startsWith("tel:")) {
+      nodes.push(
+        <a
+          key={key++}
+          href={href}
+          className="my-1 inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm transition-all hover:opacity-90"
+        >
+          <Phone className="h-3.5 w-3.5" /> {lbl.replace(/^\[?📞\s*/, "") || "Call Us"}
+        </a>
+      );
+    } else if (href.startsWith("mailto:")) {
+      nodes.push(
+        <a key={key++} href={href} className="inline-flex items-center gap-1 text-primary underline underline-offset-2">
+          <Mail className="h-3 w-3" /> {lbl}
+        </a>
+      );
+    } else {
+      nodes.push(
+        <a
+          key={key++}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-primary underline underline-offset-2"
+        >
+          {lbl} <ExternalLink className="h-3 w-3" />
+        </a>
+      );
+    }
+    last = m.index + full.length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return <>{nodes}</>;
+}
+
 export const FloatingSupport = () => {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
