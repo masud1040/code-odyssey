@@ -198,13 +198,15 @@ export const FloatingSupport = () => {
                 {messages.map((m, i) => (
                   <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                     <div
-                      className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm ${
+                      className={`max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-sm ${
                         m.role === "user"
                           ? "rounded-br-sm bg-primary text-primary-foreground"
                           : "rounded-bl-sm bg-card text-foreground shadow-sm"
                       }`}
                     >
-                      {m.content || (streaming && i === messages.length - 1 ? "…" : "")}
+                      {m.content
+                        ? renderRichMessage(m.content)
+                        : (streaming && i === messages.length - 1 ? "…" : "")}
                     </div>
                   </div>
                 ))}
