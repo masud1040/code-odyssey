@@ -55,9 +55,9 @@ export const FreeCourses = () => {
                   className="group relative cursor-pointer overflow-hidden rounded-3xl border border-success/20 bg-card shadow-soft transition-smooth hover:-translate-y-2 hover:border-success/50 hover:shadow-elegant"
                   onClick={() => navigate(`/course/${c.id}`)}
                 >
-                  <div className={`relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br ${c.gradient}`}>
+                  <div className={`relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br ${c.gradient} p-2`}>
                     {(c as any).coverImage ? (
-                      <img src={(c as any).coverImage} alt={c.title} className="h-full w-full object-cover transition-bounce group-hover:scale-105" />
+                      <img src={(c as any).coverImage} alt={c.title} className="h-full w-full object-contain transition-bounce group-hover:scale-105" />
                     ) : (
                       <Icon className="h-16 w-16 text-success opacity-80 transition-bounce group-hover:scale-110" strokeWidth={1.5} />
                     )}
