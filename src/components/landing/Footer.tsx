@@ -3,7 +3,7 @@ import * as Icons from "lucide-react";
 import { Code2, MapPin, Mail, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { DemoAdminButton } from "@/components/DemoAdminButton";
+
 
 export const Footer = () => {
   const [settings, setSettings] = useState<any>({ company_name: "Hottered", phone: "", email: "", address: "", trade_license: "", helpline: "", tagline: "" });
@@ -65,7 +65,7 @@ export const Footer = () => {
             </div>
             <h4 className="mt-6 text-sm font-bold uppercase tracking-wider">Helpline</h4>
             <p className="mt-2 text-sm text-primary-foreground/70">{settings.helpline}</p>
-            <div className="mt-6"><DemoAdminButton /></div>
+            
           </div>
         </div>
 
