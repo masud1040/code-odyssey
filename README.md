@@ -1,3 +1,16 @@
-# Welcome to your Lovable project
+# Hottered
 
-TODO: Document your project here
+Hottered — Learn programming, problem solving and DSA.
+
+## Local development
+
+```sh
+bun install
+bun run dev
+```
+
+Build:
+
+```sh
+bun run build
+```
