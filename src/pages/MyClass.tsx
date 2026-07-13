@@ -527,11 +527,18 @@ const LessonRenderer = ({
 };
 
 const VideoLesson = ({ lesson }: { lesson: Lesson }) => {
-  const isYoutube = lesson.video_url && /youtube\.com|youtu\.be/.test(lesson.video_url);
+  const url = lesson.video_url || "";
+  const isYoutube = /youtube\.com|youtu\.be/.test(url);
+  const isDrive = /drive\.google\.com/.test(url);
   const ytId = (() => {
     if (!isYoutube) return null;
-    const m = lesson.video_url.match(/(?:v=|youtu\.be\/)([\w-]{6,})/);
+    const m = url.match(/(?:v=|youtu\.be\/|\/embed\/|\/shorts\/)([\w-]{6,})/);
     return m?.[1] || null;
+  })();
+  const driveEmbed = (() => {
+    if (!isDrive) return null;
+    const m = url.match(/\/d\/([\w-]+)/) || url.match(/[?&]id=([\w-]+)/);
+    return m?.[1] ? `https://drive.google.com/file/d/${m[1]}/preview` : null;
   })();
 
   return (
@@ -539,8 +546,10 @@ const VideoLesson = ({ lesson }: { lesson: Lesson }) => {
       <div className="overflow-hidden rounded-2xl bg-black shadow-soft">
         {ytId ? (
           <iframe className="aspect-video w-full" src={`https://www.youtube.com/embed/${ytId}`} allowFullScreen title={lesson.title} />
-        ) : lesson.video_url ? (
-          <video key={lesson.id} controls className="aspect-video w-full" src={lesson.video_url} />
+        ) : driveEmbed ? (
+          <iframe className="aspect-video w-full" src={driveEmbed} allow="autoplay" allowFullScreen title={lesson.title} />
+        ) : url ? (
+          <video key={lesson.id} controls className="aspect-video w-full" src={url} />
         ) : (
           <div className="flex aspect-video items-center justify-center text-center text-white/70">
             <div>
