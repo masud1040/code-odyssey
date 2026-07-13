@@ -531,7 +531,7 @@ const LessonRenderer = ({
         <h2 className="text-xl font-extrabold md:text-2xl">{lesson.title}</h2>
       </div>
 
-      {lesson.lesson_type === "video" && <VideoLesson lesson={lesson} />}
+      {lesson.lesson_type === "video" && <VideoLesson lesson={lesson} userId={userId} />}
       {lesson.lesson_type === "text" && <TextLesson lesson={lesson} />}
       {lesson.lesson_type === "quiz" && (
         <QuizLesson lesson={lesson} userId={userId} attempt={attempt} onAttemptSaved={onAttemptSaved} />
@@ -543,7 +543,7 @@ const LessonRenderer = ({
   );
 };
 
-const VideoLesson = ({ lesson }: { lesson: Lesson }) => {
+const VideoLesson = ({ lesson, userId }: { lesson: Lesson; userId: string }) => {
   const url = lesson.video_url || "";
   const isYoutube = /youtube\.com|youtu\.be/.test(url);
   const isDrive = /drive\.google\.com/.test(url);
@@ -558,34 +558,67 @@ const VideoLesson = ({ lesson }: { lesson: Lesson }) => {
     return m?.[1] ? `https://drive.google.com/file/d/${m[1]}/preview` : null;
   })();
 
+  const noteKey = `note:${userId}:${lesson.id}`;
+  const [note, setNote] = useState("");
+  const [savedAt, setSavedAt] = useState<string>("");
+
+  useEffect(() => {
+    setNote(localStorage.getItem(noteKey) || "");
+    setSavedAt("");
+  }, [noteKey]);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      localStorage.setItem(noteKey, note);
+      if (note) setSavedAt("Saved");
+    }, 500);
+    return () => clearTimeout(t);
+  }, [note, noteKey]);
+
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
-      <div className="overflow-hidden rounded-2xl bg-black shadow-soft">
-        {ytId ? (
-          <iframe className="aspect-video w-full" src={`https://www.youtube.com/embed/${ytId}`} allowFullScreen title={lesson.title} />
-        ) : driveEmbed ? (
-          <iframe className="aspect-video w-full" src={driveEmbed} allow="autoplay" allowFullScreen title={lesson.title} />
-        ) : url ? (
-          <video key={lesson.id} controls className="aspect-video w-full" src={url} />
-        ) : (
-          <div className="flex aspect-video items-center justify-center text-center text-white/70">
-            <div>
-              <Play className="mx-auto mb-2 h-12 w-12 opacity-70" />
-              <p className="text-sm">No video uploaded yet</p>
-              {lesson.duration && <p className="mt-1 text-xs text-white/40">Duration: {lesson.duration}</p>}
+    <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
+      <div className="space-y-3">
+        <div className="overflow-hidden rounded-2xl bg-black shadow-soft">
+          {ytId ? (
+            <iframe className="aspect-video w-full" src={`https://www.youtube.com/embed/${ytId}`} allowFullScreen title={lesson.title} />
+          ) : driveEmbed ? (
+            <iframe className="aspect-video w-full" src={driveEmbed} allow="autoplay" allowFullScreen title={lesson.title} />
+          ) : url ? (
+            <video key={lesson.id} controls className="aspect-video w-full" src={url} />
+          ) : (
+            <div className="flex aspect-video items-center justify-center text-center text-white/70">
+              <div>
+                <Play className="mx-auto mb-2 h-12 w-12 opacity-70" />
+                <p className="text-sm">No video uploaded yet</p>
+                {lesson.duration && <p className="mt-1 text-xs text-white/40">Duration: {lesson.duration}</p>}
+              </div>
             </div>
-          </div>
+          )}
+        </div>
+        {lesson.text_content?.trim() && (
+          <Card className="p-4">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Instructor Notes</p>
+            <div className="whitespace-pre-wrap text-sm leading-relaxed">{lesson.text_content}</div>
+          </Card>
         )}
       </div>
-      {lesson.text_content?.trim() && (
-        <Card className="max-h-[60vh] overflow-y-auto p-4">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Notes</p>
-          <div className="whitespace-pre-wrap text-sm leading-relaxed">{lesson.text_content}</div>
-        </Card>
-      )}
+      <Card className="flex flex-col p-4 lg:sticky lg:top-4 lg:h-[calc(100vh-6rem)]">
+        <div className="mb-2 flex items-center justify-between">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">My Notes</p>
+          {savedAt && <span className="text-[10px] text-success">{savedAt}</span>}
+        </div>
+        <Textarea
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder="এই video এর জন্য তোমার personal note এখানে লিখো..."
+          className="flex-1 min-h-[180px] resize-none text-sm"
+        />
+        <p className="mt-2 text-[10px] text-muted-foreground">Auto-saved to this device</p>
+      </Card>
     </div>
   );
 };
+
 
 const TextLesson = ({ lesson }: { lesson: Lesson }) => (
   <Card className="p-5">
