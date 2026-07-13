@@ -58,7 +58,7 @@ export default function SitePage() {
   }, [slug]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       <main className="container mx-auto max-w-3xl px-4 py-16">
         {loading ? (

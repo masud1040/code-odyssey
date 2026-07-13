@@ -21,7 +21,7 @@ export const Footer = () => {
   }, []);
 
   return (
-    <footer className="bg-gradient-deep text-primary-foreground">
+    <footer className="mt-auto bg-gradient-deep text-primary-foreground">
       <div className="container mx-auto px-4 py-14">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">

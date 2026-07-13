@@ -218,7 +218,7 @@ const MyClass = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-muted/30">
+      <div className="min-h-screen flex flex-col bg-muted/30">
         <Navbar />
         <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
         <Footer />
@@ -228,7 +228,7 @@ const MyClass = () => {
 
   if (enrolledCourses.length === 0) {
     return (
-      <div className="min-h-screen bg-muted/30">
+      <div className="min-h-screen flex flex-col bg-muted/30">
         <Navbar />
         <div className="container mx-auto px-4 py-6">
           <div className="rounded-2xl border border-border bg-card p-10 text-center">
@@ -246,7 +246,7 @@ const MyClass = () => {
   // ===== Switch Course =====
   if (showSwitch) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
         <div className="container mx-auto max-w-2xl px-4 py-6">
           <div className="mb-6 flex items-center gap-3">
@@ -283,10 +283,71 @@ const MyClass = () => {
 
   // ===== Course Player =====
   if (activeCourseId && activeCourse) {
+    const ModuleTree = (
+      <div className="flex h-full flex-col">
+        <div className="p-3">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search lessons" className="rounded-full border-primary/40 pl-9" />
+            {search && <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2"><X className="h-4 w-4 text-muted-foreground" /></button>}
+          </div>
+        </div>
+        <div className="flex-1 overflow-y-auto px-3 pb-4">
+          {filteredWeeks.length === 0 ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">No content.</p>
+          ) : (
+            <Accordion type="multiple" defaultValue={filteredWeeks.map((w) => `wk-${w.wk}`)} className="space-y-3">
+              {filteredWeeks.map(({ wk, mods }) => (
+                <AccordionItem key={wk} value={`wk-${wk}`} className="rounded-xl border border-border bg-card px-3">
+                  <AccordionTrigger className="py-3 hover:no-underline">
+                    <div className="text-left">
+                      <p className="font-bold">Week {wk}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{mods.length} Modules</p>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-3">
+                    <Accordion type="multiple" className="space-y-1">
+                      {mods.map((m) => {
+                        const ml = lessonsByModule[m.id] || [];
+                        return (
+                          <AccordionItem key={m.id} value={m.id} className="rounded-lg border border-border/50 bg-muted/20 px-3">
+                            <AccordionTrigger className="py-2 text-sm hover:no-underline">
+                              <span className="text-left font-semibold">{m.title}</span>
+                            </AccordionTrigger>
+                            <AccordionContent className="pb-2">
+                              {ml.length === 0 ? (
+                                <p className="px-2 py-1 text-xs text-muted-foreground">Empty</p>
+                              ) : ml.map((l) => {
+                                const Icon = TYPE_ICON[l.lesson_type];
+                                const done = completedLessons.has(l.id);
+                                return (
+                                  <button key={l.id} onClick={() => setActiveLessonId(l.id)}
+                                    className={`flex w-full items-center gap-2 rounded-md p-2 text-left text-sm transition-smooth hover:bg-accent ${
+                                      activeLessonId === l.id ? "bg-primary/10 font-semibold text-primary" : ""
+                                    }`}>
+                                    {done ? <CheckCircle2 className="h-4 w-4 shrink-0 text-success" /> : <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />}
+                                    <span className="flex-1 truncate">{l.title}</span>
+                                  </button>
+                                );
+                              })}
+                            </AccordionContent>
+                          </AccordionItem>
+                        );
+                      })}
+                    </Accordion>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          )}
+        </div>
+      </div>
+    );
+
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
-        <div className="container mx-auto max-w-6xl px-4 py-4">
+        <div className="container mx-auto max-w-7xl px-4 py-4 flex-1">
           <Button variant="ghost" size="sm" onClick={() => { setActiveCourseId(null); setActiveLessonId(null); }} className="mb-3">
             <ChevronLeft className="mr-1 h-4 w-4" /> Back
           </Button>
@@ -299,116 +360,71 @@ const MyClass = () => {
               <p className="text-muted-foreground">এই course এ এখনো কোনো content যোগ করা হয়নি</p>
             </Card>
           ) : (
-            <>
-              {/* Lesson body */}
-              <LessonRenderer
-                key={activeItem.lesson.id}
-                lesson={activeItem.lesson}
-                module={activeItem.module}
-                course={activeCourse}
-                userId={user!.id}
-                attempt={quizAttempts[activeItem.lesson.id]}
-                submission={assignmentSubs[activeItem.lesson.id]}
-                onAttemptSaved={(a) => setQuizAttempts((p) => ({ ...p, [activeItem.lesson.id]: a }))}
-                onSubmissionSaved={(s) => setAssignmentSubs((p) => ({ ...p, [activeItem.lesson.id]: s }))}
-              />
+            <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+              <div className="min-w-0">
+                <LessonRenderer
+                  key={activeItem.lesson.id}
+                  lesson={activeItem.lesson}
+                  module={activeItem.module}
+                  course={activeCourse}
+                  userId={user!.id}
+                  attempt={quizAttempts[activeItem.lesson.id]}
+                  submission={assignmentSubs[activeItem.lesson.id]}
+                  onAttemptSaved={(a) => setQuizAttempts((p) => ({ ...p, [activeItem.lesson.id]: a }))}
+                  onSubmissionSaved={(s) => setAssignmentSubs((p) => ({ ...p, [activeItem.lesson.id]: s }))}
+                />
 
-              {/* Action row */}
-              <div className="mt-4 flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-3">
-                <Sheet>
-                  <SheetTrigger asChild>
-                    <Button variant="outline" className="flex-1 rounded-full">
-                      <Layers className="mr-2 h-4 w-4" /> All Modules
-                    </Button>
-                  </SheetTrigger>
-                  <SheetContent side="bottom" className="h-[88vh] rounded-t-3xl p-0">
-                    <SheetHeader className="border-b border-border p-4"><SheetTitle>Course Content</SheetTitle></SheetHeader>
-                    <div className="flex h-[calc(88vh-65px)] flex-col">
-                      <div className="p-4">
-                        <div className="relative">
-                          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                          <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search lessons" className="rounded-full border-primary/40 pl-9" />
-                          {search && <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2"><X className="h-4 w-4 text-muted-foreground" /></button>}
-                        </div>
-                      </div>
-                      <div className="flex-1 overflow-y-auto px-4 pb-6">
-                        {filteredWeeks.length === 0 ? (
-                          <p className="py-10 text-center text-sm text-muted-foreground">No content.</p>
-                        ) : (
-                          <Accordion type="multiple" defaultValue={filteredWeeks.map((w) => `wk-${w.wk}`)} className="space-y-3">
-                            {filteredWeeks.map(({ wk, mods }) => (
-                              <AccordionItem key={wk} value={`wk-${wk}`} className="rounded-xl border border-border bg-card px-4">
-                                <AccordionTrigger className="py-3 hover:no-underline">
-                                  <div className="text-left">
-                                    <p className="font-bold">Week {wk}</p>
-                                    <p className="mt-1 text-xs text-muted-foreground">{mods.length} Modules</p>
-                                  </div>
-                                </AccordionTrigger>
-                                <AccordionContent className="pb-3">
-                                  <Accordion type="multiple" className="space-y-1">
-                                    {mods.map((m) => {
-                                      const ml = lessonsByModule[m.id] || [];
-                                      return (
-                                        <AccordionItem key={m.id} value={m.id} className="rounded-lg border border-border/50 bg-muted/20 px-3">
-                                          <AccordionTrigger className="py-2 text-sm hover:no-underline">
-                                            <span className="text-left font-semibold">{m.title}</span>
-                                          </AccordionTrigger>
-                                          <AccordionContent className="pb-2">
-                                            {ml.length === 0 ? (
-                                              <p className="px-2 py-1 text-xs text-muted-foreground">Empty</p>
-                                            ) : ml.map((l) => {
-                                              const Icon = TYPE_ICON[l.lesson_type];
-                                              const done = completedLessons.has(l.id);
-                                              return (
-                                                <button key={l.id} onClick={() => setActiveLessonId(l.id)}
-                                                  className={`flex w-full items-center gap-2 rounded-md p-2 text-left text-sm transition-smooth hover:bg-accent ${
-                                                    activeLessonId === l.id ? "bg-primary/10 font-semibold text-primary" : ""
-                                                  }`}>
-                                                  {done ? <CheckCircle2 className="h-4 w-4 shrink-0 text-success" /> : <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />}
-                                                  <span className="flex-1 truncate">{l.title}</span>
-                                                </button>
-                                              );
-                                            })}
-                                          </AccordionContent>
-                                        </AccordionItem>
-                                      );
-                                    })}
-                                  </Accordion>
-                                </AccordionContent>
-                              </AccordionItem>
-                            ))}
-                          </Accordion>
-                        )}
-                      </div>
-                    </div>
-                  </SheetContent>
-                </Sheet>
-                <Button
-                  variant={completedLessons.has(activeItem.lesson.id) ? "outline" : "default"}
-                  className={`flex-1 rounded-full ${!completedLessons.has(activeItem.lesson.id) ? "bg-gradient-primary" : ""}`}
-                  onClick={() => markComplete(activeItem.lesson.id)}
-                >
-                  <CheckCircle2 className="mr-2 h-4 w-4" />
-                  {completedLessons.has(activeItem.lesson.id) ? "Completed" : "Mark Complete"}
-                </Button>
-              </div>
-
-              {/* Prev/Next */}
-              <div className="mt-3 flex gap-3">
-                <Button variant="outline" className="flex-1 rounded-full" onClick={goPrev} disabled={activeIdx <= 0}>
-                  <ChevronLeft className="mr-1 h-4 w-4" /> Previous
-                </Button>
-                <Button variant="outline" className="flex-1 rounded-full" onClick={goNext} disabled={activeIdx >= flatLessons.length - 1}>
-                  Next <ChevronRight className="ml-1 h-4 w-4" />
-                </Button>
-              </div>
-
-              {activeEnrollment && activeEnrollment.status !== "verified" && activeEnrollment.status !== "active" && (
-                <div className="mt-4 rounded-lg border border-warning/30 bg-warning/5 p-3 text-xs">
-                  <Clock className="mr-1 inline h-3 w-3 text-warning" /> Payment verification পেন্ডিং।
+                {/* Action row */}
+                <div className="mt-4 flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-3">
+                  <Sheet>
+                    <SheetTrigger asChild>
+                      <Button variant="outline" className="flex-1 rounded-full lg:hidden">
+                        <Layers className="mr-2 h-4 w-4" /> All Modules
+                      </Button>
+                    </SheetTrigger>
+                    <SheetContent side="bottom" className="h-[88vh] rounded-t-3xl p-0">
+                      <SheetHeader className="border-b border-border p-4"><SheetTitle>Course Content</SheetTitle></SheetHeader>
+                      <div className="h-[calc(88vh-65px)]">{ModuleTree}</div>
+                    </SheetContent>
+                  </Sheet>
+                  <Button
+                    variant={completedLessons.has(activeItem.lesson.id) ? "outline" : "default"}
+                    className={`flex-1 rounded-full ${!completedLessons.has(activeItem.lesson.id) ? "bg-gradient-primary" : ""}`}
+                    onClick={() => markComplete(activeItem.lesson.id)}
+                  >
+                    <CheckCircle2 className="mr-2 h-4 w-4" />
+                    {completedLessons.has(activeItem.lesson.id) ? "Completed" : "Mark Complete"}
+                  </Button>
                 </div>
-              )}
-            </>
+
+                {/* Prev/Next */}
+                <div className="mt-3 flex gap-3">
+                  <Button variant="outline" className="flex-1 rounded-full" onClick={goPrev} disabled={activeIdx <= 0}>
+                    <ChevronLeft className="mr-1 h-4 w-4" /> Previous
+                  </Button>
+                  <Button variant="outline" className="flex-1 rounded-full" onClick={goNext} disabled={activeIdx >= flatLessons.length - 1}>
+                    Next <ChevronRight className="ml-1 h-4 w-4" />
+                  </Button>
+                </div>
+
+                {activeEnrollment && activeEnrollment.status !== "verified" && activeEnrollment.status !== "active" && (
+                  <div className="mt-4 rounded-lg border border-warning/30 bg-warning/5 p-3 text-xs">
+                    <Clock className="mr-1 inline h-3 w-3 text-warning" /> Payment verification পেন্ডিং।
+                  </div>
+                )}
+              </div>
+
+              {/* Desktop sidebar */}
+              <aside className="hidden lg:block">
+                <div className="sticky top-4 h-[calc(100vh-6rem)] overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
+                  <div className="border-b border-border p-4">
+                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Course Content</p>
+                    <p className="mt-0.5 text-sm font-semibold truncate">{activeCourse.title}</p>
+                  </div>
+                  <div className="h-[calc(100%-65px)]">{ModuleTree}</div>
+                </div>
+              </aside>
+            </div>
           )}
         </div>
         <Footer />
@@ -416,10 +432,11 @@ const MyClass = () => {
     );
   }
 
+
   // ===== My Course Landing =====
   const PrimaryIcon = primaryCourse!.course!.icon;
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       <div className="container mx-auto max-w-2xl px-4 py-6">
         <div className="mb-5 flex items-center justify-between">
@@ -514,7 +531,7 @@ const LessonRenderer = ({
         <h2 className="text-xl font-extrabold md:text-2xl">{lesson.title}</h2>
       </div>
 
-      {lesson.lesson_type === "video" && <VideoLesson lesson={lesson} />}
+      {lesson.lesson_type === "video" && <VideoLesson lesson={lesson} userId={userId} />}
       {lesson.lesson_type === "text" && <TextLesson lesson={lesson} />}
       {lesson.lesson_type === "quiz" && (
         <QuizLesson lesson={lesson} userId={userId} attempt={attempt} onAttemptSaved={onAttemptSaved} />
@@ -526,7 +543,7 @@ const LessonRenderer = ({
   );
 };
 
-const VideoLesson = ({ lesson }: { lesson: Lesson }) => {
+const VideoLesson = ({ lesson, userId }: { lesson: Lesson; userId: string }) => {
   const url = lesson.video_url || "";
   const isYoutube = /youtube\.com|youtu\.be/.test(url);
   const isDrive = /drive\.google\.com/.test(url);
@@ -541,34 +558,67 @@ const VideoLesson = ({ lesson }: { lesson: Lesson }) => {
     return m?.[1] ? `https://drive.google.com/file/d/${m[1]}/preview` : null;
   })();
 
+  const noteKey = `note:${userId}:${lesson.id}`;
+  const [note, setNote] = useState("");
+  const [savedAt, setSavedAt] = useState<string>("");
+
+  useEffect(() => {
+    setNote(localStorage.getItem(noteKey) || "");
+    setSavedAt("");
+  }, [noteKey]);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      localStorage.setItem(noteKey, note);
+      if (note) setSavedAt("Saved");
+    }, 500);
+    return () => clearTimeout(t);
+  }, [note, noteKey]);
+
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
-      <div className="overflow-hidden rounded-2xl bg-black shadow-soft">
-        {ytId ? (
-          <iframe className="aspect-video w-full" src={`https://www.youtube.com/embed/${ytId}`} allowFullScreen title={lesson.title} />
-        ) : driveEmbed ? (
-          <iframe className="aspect-video w-full" src={driveEmbed} allow="autoplay" allowFullScreen title={lesson.title} />
-        ) : url ? (
-          <video key={lesson.id} controls className="aspect-video w-full" src={url} />
-        ) : (
-          <div className="flex aspect-video items-center justify-center text-center text-white/70">
-            <div>
-              <Play className="mx-auto mb-2 h-12 w-12 opacity-70" />
-              <p className="text-sm">No video uploaded yet</p>
-              {lesson.duration && <p className="mt-1 text-xs text-white/40">Duration: {lesson.duration}</p>}
+    <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
+      <div className="space-y-3">
+        <div className="overflow-hidden rounded-2xl bg-black shadow-soft">
+          {ytId ? (
+            <iframe className="aspect-video w-full" src={`https://www.youtube.com/embed/${ytId}`} allowFullScreen title={lesson.title} />
+          ) : driveEmbed ? (
+            <iframe className="aspect-video w-full" src={driveEmbed} allow="autoplay" allowFullScreen title={lesson.title} />
+          ) : url ? (
+            <video key={lesson.id} controls className="aspect-video w-full" src={url} />
+          ) : (
+            <div className="flex aspect-video items-center justify-center text-center text-white/70">
+              <div>
+                <Play className="mx-auto mb-2 h-12 w-12 opacity-70" />
+                <p className="text-sm">No video uploaded yet</p>
+                {lesson.duration && <p className="mt-1 text-xs text-white/40">Duration: {lesson.duration}</p>}
+              </div>
             </div>
-          </div>
+          )}
+        </div>
+        {lesson.text_content?.trim() && (
+          <Card className="p-4">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Instructor Notes</p>
+            <div className="whitespace-pre-wrap text-sm leading-relaxed">{lesson.text_content}</div>
+          </Card>
         )}
       </div>
-      {lesson.text_content?.trim() && (
-        <Card className="max-h-[60vh] overflow-y-auto p-4">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Notes</p>
-          <div className="whitespace-pre-wrap text-sm leading-relaxed">{lesson.text_content}</div>
-        </Card>
-      )}
+      <Card className="flex flex-col p-4 lg:sticky lg:top-4 lg:h-[calc(100vh-6rem)]">
+        <div className="mb-2 flex items-center justify-between">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">My Notes</p>
+          {savedAt && <span className="text-[10px] text-success">{savedAt}</span>}
+        </div>
+        <Textarea
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder="এই video এর জন্য তোমার personal note এখানে লিখো..."
+          className="flex-1 min-h-[180px] resize-none text-sm"
+        />
+        <p className="mt-2 text-[10px] text-muted-foreground">Auto-saved to this device</p>
+      </Card>
     </div>
   );
 };
+
 
 const TextLesson = ({ lesson }: { lesson: Lesson }) => (
   <Card className="p-5">

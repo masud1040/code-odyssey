@@ -70,7 +70,7 @@ const CourseDetail = () => {
   }, [courseId]);
 
   if (loading) return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       <div className="container mx-auto px-4 py-20" />
       <Footer />
@@ -79,7 +79,7 @@ const CourseDetail = () => {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
         <div className="container mx-auto px-4 py-20 text-center">
           <h1 className="text-3xl font-bold">Course not found</h1>
@@ -93,7 +93,7 @@ const CourseDetail = () => {
   const Icon = course.icon;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       <section className={`relative bg-gradient-to-br ${course.gradient} py-16`}>
         <div className="container mx-auto px-4">
