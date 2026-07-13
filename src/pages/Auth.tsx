@@ -65,7 +65,7 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       <div className="container mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-10">
         <div className="w-full rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-8">

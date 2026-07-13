@@ -120,7 +120,7 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-muted/30">
+      <div className="min-h-screen flex flex-col bg-muted/30">
         <Navbar />
         <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
         <Footer />
@@ -132,7 +132,7 @@ const Dashboard = () => {
   const pendingCount = enrollments.filter((e) => e.status === "pending").length;
 
   return (
-    <div className="min-h-screen bg-muted/30">
+    <div className="min-h-screen flex flex-col bg-muted/30">
       <Navbar />
       <div className="container mx-auto max-w-5xl px-4 py-8">
         {/* Header */}

@@ -218,7 +218,7 @@ const MyClass = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-muted/30">
+      <div className="min-h-screen flex flex-col bg-muted/30">
         <Navbar />
         <div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
         <Footer />
@@ -228,7 +228,7 @@ const MyClass = () => {
 
   if (enrolledCourses.length === 0) {
     return (
-      <div className="min-h-screen bg-muted/30">
+      <div className="min-h-screen flex flex-col bg-muted/30">
         <Navbar />
         <div className="container mx-auto px-4 py-6">
           <div className="rounded-2xl border border-border bg-card p-10 text-center">
@@ -246,7 +246,7 @@ const MyClass = () => {
   // ===== Switch Course =====
   if (showSwitch) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
         <div className="container mx-auto max-w-2xl px-4 py-6">
           <div className="mb-6 flex items-center gap-3">
@@ -284,7 +284,7 @@ const MyClass = () => {
   // ===== Course Player =====
   if (activeCourseId && activeCourse) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
         <div className="container mx-auto max-w-6xl px-4 py-4">
           <Button variant="ghost" size="sm" onClick={() => { setActiveCourseId(null); setActiveLessonId(null); }} className="mb-3">
@@ -419,7 +419,7 @@ const MyClass = () => {
   // ===== My Course Landing =====
   const PrimaryIcon = primaryCourse!.course!.icon;
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       <div className="container mx-auto max-w-2xl px-4 py-6">
         <div className="mb-5 flex items-center justify-between">

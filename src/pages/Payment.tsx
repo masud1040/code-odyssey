@@ -84,7 +84,7 @@ const Payment = () => {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
         <div className="container mx-auto px-4 py-20 text-center">
           <h1 className="text-3xl font-bold">Course not found</h1>
@@ -134,7 +134,7 @@ const Payment = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
 
       <div className="container mx-auto max-w-2xl px-4 py-10">
