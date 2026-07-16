@@ -4,6 +4,8 @@ import { Stats } from "@/components/landing/Stats";
 import { Courses } from "@/components/landing/Courses";
 import { FreeCourses } from "@/components/landing/FreeCourses";
 import { Instructors } from "@/components/landing/Instructors";
+import { Careers } from "@/components/landing/Careers";
+
 import { Features } from "@/components/landing/Features";
 import { Roadmap } from "@/components/landing/Roadmap";
 import { Testimonials } from "@/components/landing/Testimonials";
@@ -21,7 +23,9 @@ const Index = () => {
         <Courses />
         <FreeCourses />
         <Instructors />
+        <Careers />
         <Features />
+
         <Roadmap />
         <Testimonials />
         <CTA />

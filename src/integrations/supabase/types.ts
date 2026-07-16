@@ -97,6 +97,54 @@ export type Database = {
           },
         ]
       }
+      company_hirings: {
+        Row: {
+          apply_url: string | null
+          created_at: string
+          department: string | null
+          description: string | null
+          id: string
+          is_active: boolean
+          job_type: string | null
+          location: string | null
+          position: string
+          requirements: string | null
+          salary_range: string | null
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          apply_url?: string | null
+          created_at?: string
+          department?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          job_type?: string | null
+          location?: string | null
+          position: string
+          requirements?: string | null
+          salary_range?: string | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          apply_url?: string | null
+          created_at?: string
+          department?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          job_type?: string | null
+          location?: string | null
+          position?: string
+          requirements?: string | null
+          salary_range?: string | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       contact_messages: {
         Row: {
           created_at: string
@@ -397,6 +445,96 @@ export type Database = {
           published?: boolean
           role?: string
           sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      internships: {
+        Row: {
+          apply_url: string | null
+          company: string | null
+          created_at: string
+          description: string | null
+          duration: string | null
+          id: string
+          is_active: boolean
+          requirements: string | null
+          sort_order: number
+          stipend: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          apply_url?: string | null
+          company?: string | null
+          created_at?: string
+          description?: string | null
+          duration?: string | null
+          id?: string
+          is_active?: boolean
+          requirements?: string | null
+          sort_order?: number
+          stipend?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          apply_url?: string | null
+          company?: string | null
+          created_at?: string
+          description?: string | null
+          duration?: string | null
+          id?: string
+          is_active?: boolean
+          requirements?: string | null
+          sort_order?: number
+          stipend?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      job_placements: {
+        Row: {
+          batch: string | null
+          company: string
+          created_at: string
+          id: string
+          is_active: boolean
+          linkedin_url: string | null
+          location: string | null
+          photo_url: string | null
+          role: string
+          sort_order: number
+          student_name: string
+          updated_at: string
+        }
+        Insert: {
+          batch?: string | null
+          company: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          linkedin_url?: string | null
+          location?: string | null
+          photo_url?: string | null
+          role: string
+          sort_order?: number
+          student_name: string
+          updated_at?: string
+        }
+        Update: {
+          batch?: string | null
+          company?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          linkedin_url?: string | null
+          location?: string | null
+          photo_url?: string | null
+          role?: string
+          sort_order?: number
+          student_name?: string
           updated_at?: string
         }
         Relationships: []

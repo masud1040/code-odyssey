@@ -3,7 +3,8 @@ import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, BookOpen, Calendar, Sparkles, Map, Star, HelpCircle,
   Settings, Users, LogOut, Code2, Layers, Headphones, ExternalLink, ClipboardList,
-  FileText, Inbox, GraduationCap, Menu, X, ChevronLeft, ChevronRight, ShieldCheck,
+  FileText, Inbox, GraduationCap, Menu, X, ChevronLeft, ChevronRight, ShieldCheck, Briefcase,
+
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -38,9 +39,11 @@ const groups = [
       { to: "/admin/instructors", label: "Instructors", icon: GraduationCap },
       { to: "/admin/pages", label: "Pages", icon: FileText },
       { to: "/admin/settings", label: "Site Settings", icon: Settings },
+      { to: "/admin/careers", label: "Careers", icon: Briefcase },
       { to: "/admin/admins", label: "Admin Users", icon: ShieldCheck },
     ],
   },
+
 ];
 
 type SidebarContentProps = {
