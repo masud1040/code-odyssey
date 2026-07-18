@@ -212,7 +212,7 @@ export const FloatingSupport = () => {
                     <Bot className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-foreground">AI Chatbot</p>
+                    <p className="font-semibold text-foreground">Live Chat</p>
                     <p className="text-xs text-muted-foreground">তাৎক্ষণিক উত্তর পান</p>
                   </div>
                 </button>
