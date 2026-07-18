@@ -57,7 +57,7 @@ export const FreeCourses = () => {
                 >
                   <div className={`relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br ${c.gradient} p-2`}>
                     {(c as any).coverImage ? (
-                      <img src={(c as any).coverImage} alt={c.title} className="h-full w-full object-contain transition-bounce group-hover:scale-105" />
+                      <img src={(c as any).coverImage} alt={c.title} className="h-full w-full object-cover transition-bounce group-hover:scale-105" />
                     ) : (
                       <Icon className="h-16 w-16 text-success opacity-80 transition-bounce group-hover:scale-110" strokeWidth={1.5} />
                     )}
