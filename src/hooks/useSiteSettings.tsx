@@ -18,6 +18,8 @@ export type SiteSettings = {
   stat2_value: string; stat2_label: string;
   stat3_value: string; stat3_label: string;
   counselling_phone: string;
+  hero_banner_enabled: boolean;
+  hero_video_url: string;
 };
 
 const DEFAULTS: SiteSettings = {
