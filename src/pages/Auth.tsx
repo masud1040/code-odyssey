@@ -29,6 +29,7 @@ const Auth = () => {
   const [tab, setTab] = useState<"login" | "signup">("login");
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ email: "", password: "", full_name: "", phone: "" });
+  const [showPw, setShowPw] = useState(false);
 
   useEffect(() => {
     if (user) navigate(redirect, { replace: true });
