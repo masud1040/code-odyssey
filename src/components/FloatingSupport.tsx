@@ -238,7 +238,7 @@ export const FloatingSupport = () => {
                 <button onClick={() => setPanel("menu")} className="text-xs opacity-80 hover:opacity-100">← Back</button>
                 <div className="flex items-center gap-2">
                   <Bot className="h-5 w-5" />
-                  <span className="font-bold">AI Assistant</span>
+                  <span className="font-bold">Support Chat</span>
                 </div>
                 <button onClick={closeAll}><X className="h-4 w-4" /></button>
               </div>
