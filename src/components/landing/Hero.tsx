@@ -87,13 +87,28 @@ export const Hero = () => {
         </div>
 
         <div className="mx-auto mt-12 max-w-4xl animate-fade-up" style={{ animationDelay: "0.4s" }}>
-          <div className="relative overflow-hidden rounded-3xl border border-primary/10 bg-gradient-to-br from-primary/5 to-primary-glow/5 shadow-elegant">
-            <img src={heroImg} alt="ZEMON CSE Fundamentals With Hottered" width={1280} height={1024} className="w-full object-cover" />
-            <button className="absolute inset-0 flex items-center justify-center group" aria-label="Play intro video" onClick={() => setDemoOpen(true)}>
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-background/90 shadow-elegant backdrop-blur transition-bounce group-hover:scale-110 md:h-20 md:w-20">
-                <PlayCircle className="h-10 w-10 text-primary md:h-12 md:w-12" />
-              </span>
-            </button>
+          <div className="relative overflow-hidden rounded-3xl border border-primary/10 bg-gradient-to-br from-primary/5 to-primary-glow/5 shadow-elegant aspect-video">
+            {settings.hero_banner_enabled || !settings.hero_video_url ? (
+              <>
+                <img src={heroImg} alt="ZEMON CSE Fundamentals With Hottered" className="h-full w-full object-cover" />
+                <button className="absolute inset-0 flex items-center justify-center group" aria-label="Play intro video" onClick={() => setDemoOpen(true)}>
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-background/90 shadow-elegant backdrop-blur transition-bounce group-hover:scale-110 md:h-20 md:w-20">
+                    <PlayCircle className="h-10 w-10 text-primary md:h-12 md:w-12" />
+                  </span>
+                </button>
+              </>
+            ) : (() => {
+              const url = settings.hero_video_url;
+              const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/);
+              const drive = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+              const src = yt ? `https://www.youtube.com/embed/${yt[1]}` : drive ? `https://drive.google.com/file/d/${drive[1]}/preview` : url;
+              const isEmbed = yt || drive || /\.(youtube|vimeo)/i.test(url);
+              return isEmbed ? (
+                <iframe src={src} title="Hero video" className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+              ) : (
+                <video src={url} controls className="h-full w-full object-cover" />
+              );
+            })()}
           </div>
         </div>
       </div>
