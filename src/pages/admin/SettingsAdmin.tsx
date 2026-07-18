@@ -84,6 +84,19 @@ export default function SettingsAdmin() {
       </Card>
 
       <Card className="space-y-4 p-6">
+        <h3 className="font-bold">Hero — Banner / Video</h3>
+        <p className="text-xs text-muted-foreground">Banner চালু থাকলে বর্তমান illustration দেখাবে। Banner বন্ধ করলে নিচের video URL দেখাবে (YouTube / Google Drive / direct .mp4)।</p>
+        <label className="flex items-center gap-3 text-sm">
+          <input type="checkbox" className="h-4 w-4 accent-primary" checked={!!s.hero_banner_enabled} onChange={(e) => set("hero_banner_enabled", e.target.checked)} />
+          <span>Banner illustration দেখাও (unchecked = video দেখাবে)</span>
+        </label>
+        <div>
+          <Label>Hero Video URL</Label>
+          <Input value={s.hero_video_url || ""} onChange={(e) => set("hero_video_url", e.target.value)} placeholder="https://youtu.be/... বা https://drive.google.com/file/d/.../view" />
+        </div>
+      </Card>
+
+      <Card className="space-y-4 p-6">
         <h3 className="font-bold">Stats numbers (journey section)</h3>
         <div className="grid gap-4 sm:grid-cols-3">
           <div><Label>Stat 1 value</Label><Input value={s.stat1_value || ""} onChange={(e) => set("stat1_value", e.target.value)} /></div>

@@ -73,7 +73,7 @@ export const FloatingSupport = () => {
 
   // Chat state
   const [messages, setMessages] = useState<ChatMsg[]>([
-    { role: "assistant", content: "হ্যালো! 👋 আমি Hottered-এর AI সাহায্যকারী। কীভাবে সাহায্য করতে পারি?" },
+    { role: "assistant", content: "হ্যালো! 👋 Hottered সাপোর্টে স্বাগতম। কীভাবে সাহায্য করতে পারি?" },
   ]);
   const [chatInput, setChatInput] = useState("");
   const [streaming, setStreaming] = useState(false);
@@ -212,7 +212,7 @@ export const FloatingSupport = () => {
                     <Bot className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-foreground">AI Chatbot</p>
+                    <p className="font-semibold text-foreground">Live Chat</p>
                     <p className="text-xs text-muted-foreground">তাৎক্ষণিক উত্তর পান</p>
                   </div>
                 </button>
@@ -238,7 +238,7 @@ export const FloatingSupport = () => {
                 <button onClick={() => setPanel("menu")} className="text-xs opacity-80 hover:opacity-100">← Back</button>
                 <div className="flex items-center gap-2">
                   <Bot className="h-5 w-5" />
-                  <span className="font-bold">AI Assistant</span>
+                  <span className="font-bold">Support Chat</span>
                 </div>
                 <button onClick={closeAll}><X className="h-4 w-4" /></button>
               </div>
