@@ -31,6 +31,8 @@ const DEFAULTS: SiteSettings = {
   stat2_value: "৬৫০০+", stat2_label: "Academic Success",
   stat3_value: "২০০+", stat3_label: "Job Placements",
   counselling_phone: "01894164643",
+  hero_banner_enabled: true,
+  hero_video_url: "",
 };
 
 export function useSiteSettings() {
