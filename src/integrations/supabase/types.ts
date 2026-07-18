@@ -860,6 +860,8 @@ export type Database = {
           helpline: string
           hero_badge: string
           hero_badge_status: string
+          hero_banner_enabled: boolean
+          hero_video_url: string
           id: string
           next_batch_end: string
           next_batch_start: string
@@ -882,6 +884,8 @@ export type Database = {
           helpline?: string
           hero_badge?: string
           hero_badge_status?: string
+          hero_banner_enabled?: boolean
+          hero_video_url?: string
           id?: string
           next_batch_end?: string
           next_batch_start?: string
@@ -904,6 +908,8 @@ export type Database = {
           helpline?: string
           hero_badge?: string
           hero_badge_status?: string
+          hero_banner_enabled?: boolean
+          hero_video_url?: string
           id?: string
           next_batch_end?: string
           next_batch_start?: string
